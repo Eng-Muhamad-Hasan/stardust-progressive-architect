@@ -4,13 +4,15 @@ Part of the Stardust Progressive Architect skill. SKILL.md says when to read thi
 
 ## Choosing a level
 
+How a page's UI splits into sections, parts and shared components, and where each lives, is in `components.md`. The levels below cover features and their logic.
+
 The examples use React file names. The stack module gives the equivalent layout for the detected stack.
 
 ```text
 Level 1, flat: a handful of files in one feature folder.
 features/profile/
-  Profile.tsx
-  ProfileForm.tsx
+  profile.tsx
+  profile-form.tsx
   profile.css
 
 Level 2, grouped by role: create only the subfolders that have files to hold.
@@ -62,7 +64,7 @@ Further rules:
 - Code lives with the feature that owns it. Move it to a shared location when a second feature needs it, not in anticipation.
 - Dependencies point one way. Features import from shared code. Shared code does not import from features. A feature imports from another feature only through that feature's public entry point.
 - A `utils`, `helpers` or `shared` folder that collects unrelated code is a finding. Regroup its contents by what they are about, and give each group a name that says so.
-- Follow the project's majority naming convention for each kind of file. Rename for consistency only inside the task's scope, and list other inconsistencies in the report.
+- Follow the project's majority naming convention for each kind of file. With no majority, name files and folders in lowercase kebab-case (`profile-form.tsx`), as `components.md` describes. Rename for consistency only inside the task's scope, and list other inconsistencies in the report.
 
 ## File size
 

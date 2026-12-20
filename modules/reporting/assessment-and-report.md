@@ -14,8 +14,8 @@ Main problem: <one line>
 Security findings: <listed before all others, each with location and evidence; secret values never shown; "none found in this baseline check" if none>
 Why it matters: <two to four lines on what organizing would change in the developer's daily work, with numbers counted from this code>
 Working well: <what stays>
-Findings: <ordered by impact; each with location, evidence, problem, proposed change, benefit, effort, risk>
-Quick wins: <up to three findings with high benefit, low effort and low risk; the place to start>
+Findings: <the chosen scope only; ordered by impact; each with location, evidence, problem, proposed change, benefit, effort, risk>
+Quick wins: <the chosen scope only; up to three findings with high benefit, low effort and low risk; the place to start>
 Deliberate: <things that look wrong but are intentional, left as they are>
 Blueprint: <MDXCN figures for the affected area: current tree, proposed tree, files changed; see below>
 Open questions: <only if blocking>
@@ -72,7 +72,8 @@ Verification: <commands run and results, the formatter included; pre-existing fa
 Docs consulted: <official pages and the version they cover; "unverified" where none could be reached>
 Found, not fixed: <bugs and removal candidates, each with evidence>
 Keeping it organized: <proposals only; see below>
-Not done: <observations outside scope; files left over the size threshold and why; temporary re-exports still in place>
+Not done: <inside the scope: files left over the size threshold and why; temporary re-exports still in place>
+Outside this scope: <at most five observations, one line each, the rest as a count; none acted on>
 ```
 
 **Keeping it organized.** A structure decays unless something holds it in place. After a restructure, propose these in the report and do them only when the developer agrees:

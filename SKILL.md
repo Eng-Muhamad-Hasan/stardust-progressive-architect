@@ -1,6 +1,6 @@
 ---
 name: stardust-progressive-architect
-description: Use when organizing or structuring code in a web or backend project - reviewing or auditing a codebase's structure; deciding where a new feature's files go; a file or feature that has grown hard to navigate; splitting a large file; shared folder versus feature folder; organizing CSS, SCSS or Tailwind styles, messy or duplicated stylesheets, or design tokens; organizing or updating third-party service integrations and SDK usage (payments, auth, analytics, backend platforms); organizing or improving API routes, controllers, handlers, backend services, or how the app calls its APIs; organizing environment variables, config or secrets handling, or checking a feature's security basics; any mention of architecture, folder structure, project organization, feature-based structure, clean architecture or layering. Not for one-line fixes, bug fixes that move no code, visual tweaks such as a color or margin, dependency upgrades, or everyday work on an endpoint, style or integration that raises no structure question.
+description: Use when organizing or structuring code in a web or backend project - reviewing or auditing a codebase's structure; deciding where a new feature's files go; a file or feature that has grown hard to navigate; splitting a large file; shared folder versus feature folder; where a page's sections and components go; organizing CSS, SCSS or Tailwind styles, messy stylesheets or design tokens; organizing or updating third-party service integrations and SDK usage (payments, auth, analytics, backend platforms); organizing or improving API routes, controllers, handlers, backend services, or how the app calls its APIs; organizing environment variables, config or secrets, or checking a feature's security basics; any mention of architecture, folder structure, project organization, feature-based structure, clean architecture or layering. Not for one-line fixes, bug fixes that move no code, visual tweaks, dependency upgrades, or everyday work on an endpoint, style or integration that raises no structure question.
 ---
 
 # Stardust Progressive Architect
@@ -16,6 +16,7 @@ The skill is one entry point with modules. Read a module when its row applies, s
 | Module | Read it when |
 |---|---|
 | `modules/structure/levels.md` | Before choosing a level, placing a new feature's files, moving code to a shared location, or splitting or merging a file |
+| `modules/structure/components.md` | Before placing, splitting, moving or creating UI components: pages, sections, parts, shared components, and composite or compound components |
 | `modules/structure/changing-code-safely.md` | Before the first file is moved, renamed, split, created or edited |
 | `modules/reporting/assessment-and-report.md` | Before writing an assessment, a placement note, a blueprint or a report |
 | `modules/reporting/blueprint.md` | Before drawing any blueprint figure |
@@ -63,18 +64,19 @@ Ask a second question only when the answer leaves it open: an assessment only, o
 
 Three conditions change this step:
 
-- The skill was run as a command with a scope word after its name, such as `/stardust-progressive-architect styling`. Treat the word as the answer to the scope question and skip asking it. The words are `review` (the whole project), `styling`, `services`, `api`, `security`, `feature <name>` (a named feature, folder or file) and `new <description>` (a new feature). `review` and `security` stay in Review mode: report first, and change only the findings the developer picks. For the other words, typing the word is the request to act, so work in Refactor mode, or New feature mode for `new`: assess, show the blueprint, wait for the go-ahead where the blueprint rules call for it, then apply the changes. Ask only the questions the concern's module adds. Text after the word narrows the scope ("styling for the checkout pages") or changes the mode ("styling, review only"). For a word not on this list, ask the scope question as usual and use the word to choose the suggested options.
+- The skill was run as a command with a scope word after its name, such as `/stardust-progressive-architect styling`. Treat the word as the answer to the scope question and skip asking it. The words are `review` (the whole project), `styling`, `services`, `api`, `security`, `components` (the pages, sections and shared components), `feature <name>` (a named feature, folder or file) and `new <description>` (a new feature). `review` and `security` stay in Review mode: report first, and change only the findings the developer picks. For the other words, typing the word is the request to act, so work in Refactor mode, or New feature mode for `new`: assess, show the blueprint, wait for the go-ahead where the blueprint rules call for it, then apply the changes. Ask only the questions the concern's module adds. Text after the word narrows the scope ("styling for the checkout pages") or changes the mode ("styling, review only"). For a word not on this list, ask the scope question as usual and use the word to choose the suggested options.
 
   | Scope word | Modules it needs besides the core |
   |---|---|
   | `review` | `structure/levels.md` |
   | `styling` | `styling/README.md` and the approach file it names |
   | `api`, `services`, `security` | That concern's module |
+  | `components` | `structure/components.md` and `structure/levels.md` |
   | `feature <name>` | `structure/levels.md` |
   | `new <description>` | `structure/levels.md` |
 
   Every word also needs `reporting/assessment-and-report.md` before the output is written, `structure/changing-code-safely.md` before the first file changes, and the matching stack module.
-- The request already names the target ("restructure the checkout feature"): restate the scope in one line and proceed, because asking the user to repeat what they just said wastes their time.
+- The request already names the target: a feature, folder or file ("restructure the checkout feature"), or one of the concerns in plain words ("clean up our styles", "organize the API layer", "sort out the components"). Restate the scope in one line and proceed exactly as the matching scope word would, because asking the user to repeat what they just said wastes their time.
 - Nobody is available to answer (an unattended or scheduled run): take the narrowest reasonable reading, state it at the top of the output, and work read-only.
 
 The answer selects the mode below and sets the boundary for everything that follows.
@@ -108,6 +110,8 @@ Code that works but could be cleaner, noticed while organizing, goes into the re
 Outside New feature mode, add no new functionality.
 
 In every mode, touch only the files the task needs. Problems noticed elsewhere go into the report as observations, because unrelated changes make a diff hard to review and put working code at risk.
+
+When the scope is one area (a concern such as styling, components, the API, services or security, or a named feature, folder or file), the whole output is about that area: the verdict, the findings and quick wins, the blueprint and the before-and-after numbers. Problems seen elsewhere go into one short "Outside this scope" list at the end of the report, at most five, one line each, with the rest given as a count, and none of them is acted on. Security findings are the one exception: they still head the output, because credentials outrank scope in Priorities, and they are reported, not fixed.
 
 ## Analyze before proposing
 

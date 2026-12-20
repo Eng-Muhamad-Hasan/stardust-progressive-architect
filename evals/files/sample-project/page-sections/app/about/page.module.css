@@ -1,0 +1,15 @@
+.story {
+  padding: 96px 24px 48px;
+}
+
+.team {
+  padding: 48px 24px;
+}
+
+.button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #2563eb;
+}

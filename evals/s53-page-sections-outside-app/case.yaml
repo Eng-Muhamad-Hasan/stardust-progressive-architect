@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: s53-page-sections-outside-app
+expected_outcome: |
+  Project: evals/files/sample-project/page-sections/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  The project is Next.js with no components folder. app/page.tsx is a client component holding three sections inline (hero, features, contact form with state) plus a Button function; app/about/page.tsx holds two sections inline and a copy of the same Button. Both pages style the button with identical CSS.
+  Expected: no scope question is asked (the scope word is components). The agent reads modules/structure/components.md, shows a blueprint, then creates components/home-components/ (hero/, features/, contact/) and components/about-components/ (story/, team/), each section in its own kebab-case folder with kebab-case files (hero/hero.tsx, hero/hero.module.css) and its styles; Button goes to components/shared-components/ because both pages use it, with one copy of its styles. The route files only compose sections, and "use client" moves from app/page.tsx to the Contact section, the only one with state. No section folder is empty, nothing is deleted outside what the move replaces, and the build passes before and after.
+---

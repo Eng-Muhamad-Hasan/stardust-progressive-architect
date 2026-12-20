@@ -10,14 +10,14 @@ Checked: 2026-12-19, against the Next.js 16.5, React Router 8.5 and Vite 8.4 doc
 2. Project files in top-level folders inside `app`.
 3. Files split by feature or route: shared code at the root of `app`, the rest inside the route segment that uses it.
 
-`create-next-app` defaults to TypeScript, the App Router, the `@/*` import alias and no `src/` folder. Folder names such as `components` and `lib` have no meaning to the framework. When a project has no consistent structure of its own, target one of these three strategies, name it in the assessment and link that page.
+`create-next-app` defaults to TypeScript, the App Router, the `@/*` import alias and no `src/` folder. Folder names such as `components` and `lib` have no meaning to the framework. When a project has no consistent structure of its own, target one of these three strategies, name it in the assessment and link that page. For UI components the skill's default is strategy 1: `components/` outside `app`, grouped by page, as `modules/structure/components.md` describes.
 
 **The three levels.**
 
 | Level | In a Next.js project |
 |---|---|
 | 1 | The feature's files sit together: inside its route segment (colocation is safe, because a segment is public only when it holds a `page` or `route` file), or in one feature folder outside `app` |
-| 2 | Role subfolders inside that feature folder. Inside `app`, prefix them with `_` (`_components`, `_lib`) so the router leaves them out |
+| 2 | Role subfolders inside that feature folder. Inside `app`, prefix them with `_` (`_components`, `_lib`) so the router leaves them out; this is for projects that already keep files inside `app`, since components default to `components/` outside it |
 | 3 | Layers inside the feature folder, outside `app`. The server-only data access layer the docs recommend for new projects is the infrastructure side: it checks authorization, returns minimal objects and is the one reader of `process.env` (https://nextjs.org/docs/app/guides/data-security) |
 
 **Fixed locations: organize around these.**
