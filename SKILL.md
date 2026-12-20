@@ -183,6 +183,7 @@ This baseline applies in every mode. The full check in `references/security.md` 
 **Handling secrets while working.**
 
 - Read variable names from the example env file and from the code. Leave real env files unopened, which rules out a command that prints their names with the values stripped, since one wrong pattern prints a secret (`git ls-files` shows whether one is tracked without reading it). Never print, log or copy a secret's value into a report, a plan file or a commit. That includes a key written in the code and a fallback default: name the file and line, not the value.
+- A file that creates a service client or holds config may have a key written in it, so search it for key patterns (`key`, `secret`, `token`, `sk_`, `eyJ`) and show only the matching file and line number, instead of displaying the whole file. A filter meant to hide keys misses formats it was not written for.
 - Security findings go at the top of every assessment and report, ahead of structural findings.
 
 **Environment variables.**
@@ -282,6 +283,7 @@ The reply always carries the plain-text form, since that is what the developer r
 
 Rules for the blueprint:
 
+- Draw a blueprint only when files would move, split or be created. When the verdict is to leave the structure as it is, write "none needed, no file moves" instead, and do not propose moves that contradict that verdict.
 - Show the affected area only, and collapse everything unchanged into a count.
 - Use at most two figures per section, with a sentence or two of prose between them. A typical blueprint has three sections: structure (the two trees), changes (the diff, and the table when needed), and why it matters (the slope).
 - Keep figure titles short and uppercase and labels lowercase. File and folder names keep their exact case, because paths are case-sensitive.
