@@ -1,0 +1,128 @@
+// Styles for the whole docs frame. Every component in _shell imports this file.
+
+// ---------- Page frame ----------
+
+.body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  min-height: calc(100vh - 7rem);
+}
+
+.main {
+  padding: 2rem 3rem;
+  max-width: 48rem;
+}
+
+:global(html.dark) .body {
+  color: #f2f2f2;
+  background: #111111;
+}
+
+// ---------- Header ----------
+
+.header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid #e5e5e5;
+  background: #ffffff;
+}
+
+.logo {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+:global(html.dark) .header {
+  border-color: #2a2a2a;
+  background: #111111;
+}
+
+// ---------- Theme button ----------
+
+.themeButton {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.themeButton:hover {
+  border-color: #2563eb;
+}
+
+// ---------- Navigation ----------
+
+.nav {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid #e5e5e5;
+}
+
+.navLink {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  color: #666666;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: #1a1a1a;
+  background: #f4f4f4;
+}
+
+:global(html.dark) .navLink:hover {
+  color: #f2f2f2;
+  background: #222222;
+}
+
+// ---------- Callout ----------
+
+.callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #2563eb;
+  border-radius: 0 6px 6px 0;
+  background: #eff6ff;
+}
+
+:global(html.dark) .callout {
+  background: #172036;
+}
+
+// ---------- Footer ----------
+
+.footer {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  padding: 0 1.5rem;
+  border-top: 1px solid #e5e5e5;
+  color: #666666;
+  font-size: 0.875rem;
+}
+
+// ---------- Motion ----------
+
+@media (prefers-reduced-motion: reduce) {
+  .themeButton {
+    transition: none;
+  }
+}

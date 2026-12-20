@@ -8,7 +8,7 @@ Security is a target the user can choose, handled in Review mode by default: rep
 
 - Read variable names from the example env file and from the code, and leave real env files unopened. A finding names the file and line, never the value.
 - Report each gap with its location and evidence: the path, and the search or command that shows it.
-- Draw the findings as callout figures and the variable inventory as an env figure with placeholder values only (see `references/blueprint.md`).
+- Draw the findings as callout figures and the variable inventory as an env figure with placeholder values only (see `modules/reporting/blueprint.md`).
 - Check each item against the official documentation for the installed framework version, since the recommended mechanisms differ between versions. Name the pages used, and label an item unverified when its page could not be reached.
 - A fix changes behavior, so it stays a proposal until the developer asks for it.
 

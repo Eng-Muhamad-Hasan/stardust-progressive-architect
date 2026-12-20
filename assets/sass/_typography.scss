@@ -1,0 +1,19 @@
+// Type styles for page text: headings, paragraphs, links and lists, as the
+// design system's type scale defines them. Emits CSS, so only the global
+// entry file loads it. Create this file only when the project has type
+// rules to put in it.
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--text-lg);
+}
+
+a {
+  color: var(--color-accent);
+}

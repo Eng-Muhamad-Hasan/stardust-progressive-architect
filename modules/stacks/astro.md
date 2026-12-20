@@ -29,7 +29,7 @@ Every file inside `src/pages/` becomes a route. Keep components and helpers outs
 
 **Environment variables** (https://docs.astro.build/en/guides/environment-variables/). Only names that start with `PUBLIC_` reach the client. The `astro:env` module is the framework's own config module: each variable is declared once in `env.schema` in the Astro config with its context (client or server) and access (public or secret), then imported from `astro:env/client` or `astro:env/server`. It validates the variables and rejects a secret in the client context, so on Astro 5 and later prefer it to a hand-written config module. `.env` files are not loaded inside the config file itself.
 
-**Styling.** A `<style>` block in an `.astro` file is scoped to that component, which is Level 1. Project-wide styles and tokens go in `src/styles/`. For Tailwind, `astro add tailwind` (Astro 5.2 and later) sets up Tailwind 4 through `@tailwindcss/vite`, with `src/styles/global.css` holding `@import "tailwindcss";` (https://docs.astro.build/en/guides/styling/). The `@astrojs/tailwind` integration is the older Tailwind 3 route. Read `references/styling.md` for the rest.
+**Styling.** A `<style>` block in an `.astro` file is scoped to that component, which is Level 1. Project-wide styles and tokens go in `src/styles/`. For Tailwind, `astro add tailwind` (Astro 5.2 and later) sets up Tailwind 4 through `@tailwindcss/vite`, with `src/styles/global.css` holding `@import "tailwindcss";` (https://docs.astro.build/en/guides/styling/). The `@astrojs/tailwind` integration is the older Tailwind 3 route. Read `modules/styling/README.md` for the rest.
 
 **Version-sensitive: check the installed major version.**
 

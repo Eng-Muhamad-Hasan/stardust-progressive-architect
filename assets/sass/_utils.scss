@@ -1,0 +1,9 @@
+// Sass functions shared by the other partials and by modules. Emits no CSS.
+// Create this file only when the project has a function to put in it.
+
+@use "sass:math";
+
+// px to rem, for values the design system gives in pixels: rem(24) → 1.5rem.
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}

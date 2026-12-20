@@ -1,0 +1,16 @@
+.button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #455ce9;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: #334bd3;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}

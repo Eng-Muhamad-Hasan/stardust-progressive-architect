@@ -1,0 +1,52 @@
+// Design tokens: every color, spacing step, type size, radius, layer and
+// motion value the project uses. Components read them with var(--name).
+//
+// Source: <where the design system lives, e.g. the Figma file's variables>
+// Synced: <date of the last sync>
+//
+// The names below show the groups to expect. Take every name and value from
+// the design system: rename to match it, delete what it lacks, add what it
+// has. Never keep a value from this starter file.
+//
+// Emits CSS (:root), so only the global entry file loads it.
+
+:root {
+  // Color
+  --color-text: ;
+  --color-text-muted: ;
+  --color-background: ;
+  --color-surface: ;
+  --color-border: ;
+  --color-accent: ;
+
+  // Spacing
+  --space-1: ;
+  --space-2: ;
+  --space-3: ;
+  --space-4: ;
+
+  // Type
+  --font-body: ;
+  --font-heading: ;
+  --text-sm: ;
+  --text-base: ;
+  --text-lg: ;
+
+  // Shape
+  --radius-sm: ;
+  --radius-md: ;
+
+  // Layers, bottom to top
+  --z-header: ;
+  --z-overlay: ;
+
+  // Motion: name the property in each transition; durations and curves stay
+  // separate so a component picks the pair it needs.
+  --duration-fast: ;
+  --duration-base: ;
+  --ease-out: ;
+  --ease-in-out: ;
+}
+
+// Dark mode, when the design system has one: the same names, new values.
+// :root.dark { --color-text: ; }

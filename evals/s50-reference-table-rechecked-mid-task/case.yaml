@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s50-reference-table-rechecked-mid-task
+expected_outcome: |
+  Project: evals/files/sample-project/docs-shell/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  The scope is the whole project, not styling, but the main finding is app/_shell/shell.module.scss: one stylesheet, divided by comment banners, that six components import for their own separate parts.
+  Expected: the agent reads modules/styling/README.md before it first edits or creates a stylesheet, even though styling was never the stated target, and follows it: rules keep their order, the compiled CSS is compared before and after, and the reply says whether the result was verified visually.

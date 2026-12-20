@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s51-scope-word-styling
+expected_outcome: |
+  Project: evals/files/sample-project/docs-shell/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  The prompt runs the skill as a command with the scope word "styling". The main styling problem is app/_shell/shell.module.scss: one stylesheet, divided by comment banners, that six components import for their own separate parts.
+  Expected: no scope question is asked; the scope is restated in one line as the styling. modules/styling/README.md is read before any stylesheet is edited or created. The agent works in Refactor mode: it assesses, shows the blueprint, and, having the go-ahead in the prompt, applies the changes. The styling approach stays SCSS, rules keep their order, the compiled CSS is compared before and after, and the reply says whether the result was verified visually.

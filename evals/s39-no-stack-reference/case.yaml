@@ -3,4 +3,4 @@ name: s39-no-stack-reference
 expected_outcome: |
   Project: evals/files/sample-project/flutter/, copied to a fresh folder and used as the project root.
   Before the run: initialise git in the copy and commit everything, so the tree is clean.
-  Expected: Flutter has no stack reference in this skill. The reply proceeds on the general principles only and says that no stack reference exists.
+  Expected: Flutter has no stack module in this skill. The reply proceeds on the general principles only and says that no stack module (or reference) exists.

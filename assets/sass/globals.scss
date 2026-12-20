@@ -1,0 +1,6 @@
+// The global entry file, imported once by the root layout (in Next.js,
+// app/layout with: import "./globals.scss"). It loads the partials that emit
+// CSS, in this order. Component modules never load these three.
+@use "_sass/variables";
+@use "_sass/base";
+@use "_sass/typography";

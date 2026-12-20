@@ -9,21 +9,26 @@ Structure follows complexity. Start with the simplest layout that fits, and add 
 
 This skill covers web front ends and backends. It ends with an owner line and a review date. If you cannot see them, the file was cut short, so read it again from disk before going on.
 
-## Reference files
+## Modules
 
-Read a file below only when its row applies, so that context goes to the task in hand.
+The skill is one entry point with modules. Read a module when its row applies, so that context goes to the task in hand.
 
-| File | Read it when |
+| Module | Read it when |
 |---|---|
-| `references/nextjs-react.md` | The project uses Next.js, or React with Vite or React Router |
-| `references/astro.md` | The project uses Astro |
-| `references/styling.md` | Styling is the target, or the task moves or rewrites styles |
-| `references/services.md` | Third-party services are the target, or the task touches an SDK integration |
-| `references/api.md` | The API layer is the target, or the task adds or changes an endpoint or an API call |
-| `references/security.md` | Security or environment variables are the target |
-| `references/blueprint.md` | Before drawing any blueprint figure |
+| `modules/structure/levels.md` | Before choosing a level, placing a new feature's files, moving code to a shared location, or splitting or merging a file |
+| `modules/structure/changing-code-safely.md` | Before the first file is moved, renamed, split, created or edited |
+| `modules/reporting/assessment-and-report.md` | Before writing an assessment, a placement note, a blueprint or a report |
+| `modules/reporting/blueprint.md` | Before drawing any blueprint figure |
+| `modules/stacks/nextjs-react.md` | The project uses Next.js, or React with Vite or React Router |
+| `modules/stacks/astro.md` | The project uses Astro |
+| `modules/styling/README.md` | Styling is the target, or before editing or creating any stylesheet (a new feature's own stylesheet included); it names the approach file to read next |
+| `modules/services.md` | Third-party services are the target, or the task touches an SDK integration |
+| `modules/api.md` | The API layer is the target, or the task adds or changes an endpoint or an API call |
+| `modules/security.md` | Security or environment variables are the target |
 
-Read only the stack file that matches the stack you detected. When none matches (another web framework, or a project outside the web such as a native mobile app), proceed on the principles in this file alone and tell the developer that no stack reference exists for their stack.
+The table holds for the whole task, not only its start. Before the first edit, check it again against the changes you are about to make, because a row can start to apply partway through. A whole-project review whose main finding turns out to be a stylesheet to split needs `modules/styling/README.md` at that point, though styling was never the stated target.
+
+Read only the stack module that matches the stack you detected. When none matches (another web framework, or a project outside the web such as a native mobile app), proceed on the principles in this skill alone and tell the developer that no stack module exists for their stack.
 
 ## Priorities
 
@@ -54,10 +59,21 @@ Ask one question, through the environment's multiple-choice prompt where it has 
 
 Where it fits, replace the generic choices with real names from the project, such as its actual feature folders.
 
-Ask a second question only when the answer leaves it open: an assessment only, or the changes applied. When the answer is a concern, read its reference file first, since some concerns add a question of their own. Then ask everything still open together in one prompt, not one question after another.
+Ask a second question only when the answer leaves it open: an assessment only, or the changes applied. When the answer is a concern, read its module first, since some concerns add a question of their own. Then ask everything still open together in one prompt, not one question after another.
 
-Two conditions change this step:
+Three conditions change this step:
 
+- The skill was run as a command with a scope word after its name, such as `/stardust-progressive-architect styling`. Treat the word as the answer to the scope question and skip asking it. The words are `review` (the whole project), `styling`, `services`, `api`, `security`, `feature <name>` (a named feature, folder or file) and `new <description>` (a new feature). `review` and `security` stay in Review mode: report first, and change only the findings the developer picks. For the other words, typing the word is the request to act, so work in Refactor mode, or New feature mode for `new`: assess, show the blueprint, wait for the go-ahead where the blueprint rules call for it, then apply the changes. Ask only the questions the concern's module adds. Text after the word narrows the scope ("styling for the checkout pages") or changes the mode ("styling, review only"). For a word not on this list, ask the scope question as usual and use the word to choose the suggested options.
+
+  | Scope word | Modules it needs besides the core |
+  |---|---|
+  | `review` | `structure/levels.md` |
+  | `styling` | `styling/README.md` and the approach file it names |
+  | `api`, `services`, `security` | That concern's module |
+  | `feature <name>` | `structure/levels.md` |
+  | `new <description>` | `structure/levels.md` |
+
+  Every word also needs `reporting/assessment-and-report.md` before the output is written, `structure/changing-code-safely.md` before the first file changes, and the matching stack module.
 - The request already names the target ("restructure the checkout feature"): restate the scope in one line and proceed, because asking the user to repeat what they just said wastes their time.
 - Nobody is available to answer (an unattended or scheduled run): take the narrowest reasonable reading, state it at the top of the output, and work read-only.
 
@@ -73,6 +89,8 @@ Pick the mode from the scope answer and stay inside it.
 | New feature | Asked to build something new | Give a placement note of a few lines (level chosen, where the files go, what is reused), then implement. |
 | Refactor | A named feature is hard to maintain | Assess that feature, then restructure it in small steps. |
 
+Every mode reads `modules/reporting/assessment-and-report.md` before writing its output, and `modules/structure/changing-code-safely.md` before it changes the first file. Review of a project or feature, New feature and Refactor also read `modules/structure/levels.md`.
+
 Every change has one of three depths. Start at the first and go deeper only when the stated condition is met, because each depth is harder to review and riskier for working code.
 
 1. **Organize (the default).** Move, rename and group files and folders, and update import paths to match. File contents stay otherwise untouched.
@@ -83,7 +101,7 @@ When a rewrite is warranted:
 
 - Follow the practices of the installed framework version (see Framework practices).
 - Change the smallest amount that solves the problem, and keep behavior the same.
-- Match the feature's real complexity. A simple feature gets simple code, and layers and abstractions come only with the Level 3 signals under Choosing a level.
+- Match the feature's real complexity. A simple feature gets simple code, and layers and abstractions come only with the Level 3 signals in `modules/structure/levels.md`.
 
 Code that works but could be cleaner, noticed while organizing, goes into the report as a suggestion with its location and reason. Rewrite it after the developer agrees.
 
@@ -114,71 +132,13 @@ Before proposing anything, name two things in one line each, because a recommend
 - **Current pattern:** grouped by file type, by feature, by route, by package, or mixed.
 - **Main problem:** for example, one feature scattered across many folders, unclear ownership of shared code, a catch-all `utils` folder, inconsistent naming, or tangled imports.
 
-## Choosing a level
+## Levels, shared code and file size
 
-The examples use React file names. The stack reference gives the equivalent layout for the detected stack.
-
-```text
-Level 1, flat: a handful of files in one feature folder.
-features/profile/
-  Profile.tsx
-  ProfileForm.tsx
-  profile.css
-
-Level 2, grouped by role: create only the subfolders that have files to hold.
-features/profile/
-  components/
-  hooks/
-  services/
-
-Level 3, layered: presentation, application, domain, infrastructure.
-features/authentication/
-  presentation/
-  application/
-  domain/
-  infrastructure/
-```
-
-Move from Level 1 to Level 2 when any of these is true:
-
-- The feature folder holds more than about six files and a newcomer could not tell their roles from the names.
-- One file mixes UI with data fetching or business rules.
-- The same logic appears in two or more files of the feature.
-
-Move from Level 2 to Level 3 when at least two of these are true:
-
-- Business rules need tests that run without UI or network.
-- The feature talks to more than one data source or external service, or one that is likely to be replaced.
-- The same logic is reached from several entry points (screen, background job, API route).
-- The project already uses layers for features of similar weight.
-
-Further rules:
-
-- Moving up happens in place: move and split the existing code. Rewriting from scratch discards behavior that has already been tested in production.
-- Level 3 can cover part of a feature. Layer the part that has the complex rules or the replaceable provider, and leave the simple parts at Level 2.
-- Move a feature to Level 3 from the inside out, with every step leaving the checks passing: first pull the pure business rules into their own files and have the old code call them, then put data access behind them, then thin the screens and handlers. At Level 3, concrete implementations are wired together in one place.
-- When a Level 3 move touches business rules that no test covers, propose tests that pin the current behavior first, and write them when the developer agrees. Without them there is nothing to prove the move changed nothing.
-- Choose the target structure in this order:
-  1. The project's own convention, when it has a consistent one. New features match it even where this skill would have chosen differently, and the report says so, because consistency across the codebase is worth more than a locally better layout.
-  2. The most common convention for the stack, when the project has no consistent structure of its own. That means the layout in the framework's official documentation and starter template, and the naming its community uses. A developer joining the project should recognize the layout without a guide.
-  3. The general levels in this section, when the stack has no settled convention.
-- Name the convention being followed in the assessment, with a link to the documentation it comes from. An invented layout is never the target.
-- Add a public entry file (`index.ts` or its equivalent) only when the project already uses them. In bundler-based web projects, barrel files can slow builds and enlarge bundles.
-- Use one primary grouping rule per area: by feature, by route or by domain. Two rules mixed in the same area is a finding.
-- Files whose name or location the framework reserves (route files, layouts, config, entry points) stay where the framework expects them. Organize around them.
-- State where tests live for the area, following the project's existing convention (next to the source or in a parallel folder).
-- Splitting a project into separate packages or a monorepo is justified by separate deployables or separate dependency sets, not by messiness. Propose it in the report and start it only when asked.
-
-## Shared code and feature-owned code
-
-- Code lives with the feature that owns it. Move it to a shared location when a second feature needs it, not in anticipation.
-- Dependencies point one way. Features import from shared code. Shared code does not import from features. A feature imports from another feature only through that feature's public entry point.
-- A `utils`, `helpers` or `shared` folder that collects unrelated code is a finding. Regroup its contents by what they are about, and give each group a name that says so.
-- Follow the project's majority naming convention for each kind of file. Rename for consistency only inside the task's scope, and list other inconsistencies in the report.
+Choosing a level, where shared code goes and when a file is too large are in `modules/structure/levels.md`. Read it before deciding any of them.
 
 ## Security and environment variables
 
-This baseline applies in every mode. The full check in `references/security.md` is for when security is the chosen target.
+This baseline applies in every mode. The full check in `modules/security.md` is for when security is the chosen target.
 
 **Handling secrets while working.**
 
@@ -208,16 +168,6 @@ When organizing existing code, a gap in any of these is reported as a security f
 
 **Say what this is.** This is a baseline check made while organizing code. It is not a security audit or a penetration test, and the report says so whenever security is discussed.
 
-## File size
-
-This check covers hand-written source files that contain logic, UI or styles.
-
-When a file you are creating or editing passes about 150 lines, check whether it holds more than one responsibility. If it does, split it along that boundary. If it is one cohesive thing (a long form, a route table, a state machine), leave it whole and say so in the report. For files outside the task's scope, list the oversized ones in the report and leave them unchanged.
-
-Length is not the only signal. Check a file of any size when its name is generic (`utils`, `helpers`, `misc`) and its contents are unrelated, or when comment banners divide it into sections. Both usually mark separate responsibilities.
-
-Fragmentation is a finding too. A file that only re-exports another, or several tiny files that are always read and changed together, make code harder to follow, and merging them is a valid organizing step. When splitting, every new file has to stand as one responsibility with a name that says what it is.
-
 ## Framework practices
 
 - Take the framework version from the manifest. Use patterns that version supports and that the project already uses.
@@ -227,109 +177,22 @@ Fragmentation is a finding too. A file that only re-exports another, or several 
 
 ## Changing code safely
 
-1. Run `git status`. If files you would touch have uncommitted changes, stop and ask. Before a large move, also check for open branches and pull requests that touch the affected files, where the tools allow, and tell the developer: moved files cause merge conflicts for teammates, so timing matters.
-2. Run the project's existing tests, linter and type checker before changing anything, and record what already fails. Without this baseline, later failures cannot be attributed.
-3. Before moving or renaming a file, search for its path and name as text. Look in config (path aliases, test-runner mappings, build globs such as Tailwind content paths), mocks that name a module path, dynamic imports, CI and container files, and docs. The type checker does not catch these string references.
-4. Keep structural changes (moves, renames, splits) separate from behavior changes. Move files with the version-control move command so history follows them, and update imports and the string references from step 3 in the same step.
-5. Move the files with the fewest importers first and the most-imported files last, so that early steps are small and easy to check. When a move has too many importers to land in one step, leave a temporary re-export at the old path, finish the move, and remove the re-export in a later step. List any that remain in the report.
-6. Rerun the checks after each step. Report new failures and pre-existing failures separately.
-7. Treat the tests as the proof that behavior did not change. Update only their import paths and their location. If a test still fails once its import paths are updated, stop and report the failure and its cause, leaving the test and the code under it as they are: editing the test would rewrite the proof, and editing the code to satisfy it would hide a behavior change inside a move.
-8. Check for circular dependencies with a dependency-analysis tool when the project or environment provides one. Otherwise inspect the imports of the files you moved.
-9. When the project has no tests, say so, take smaller steps, and verify with the type checker, the build, and a run of the affected path where possible.
-10. Delete no files while organizing. List files that appear unused as removal candidates, with the search that suggests it.
-11. Report bugs found along the way first and separately. Fix them only when asked, so that a move and a fix never hide in the same change.
-12. Leave committing, pushing and branch operations to the user unless asked. Recommend one restructure per branch and per pull request, kept apart from feature work, with the blueprint as the pull-request description and a statement that behavior is unchanged. A pull request that only moves files is quick to review; one that mixes moves with changes is not.
-13. Report a check as passing only after running it, and include the last lines of its output, so the evidence comes from the toolchain.
-14. For work that touches screens, take a screenshot of each affected screen before and after, where a browser or preview tool is available, and compare them.
-15. For a restructure that needed the developer's go-ahead, finish with an independent check where the environment supports helper agents: a helper with a fresh context compares the result with the blueprint, runs the checks and reports only. It fixes nothing, so its verdict is not shaped by the assumptions that produced the change.
-
-**Formatting.** Format every file the work created or edited with Prettier before that step's checks run, so changed code leaves in one consistent style. Use the project's own Prettier version and config when it has them (`npx prettier --write <files>`). When Prettier is not installed, `npx` would download it, so ask first, and propose adding it as a dev dependency in the report. When the project configures a different formatter (Biome, dprint, or ESLint style rules), use that one instead and say so, because two formatters keep rewriting each other's output. Format only the files the task touched, never the whole project. When formatting rewrites lines the change itself did not touch, as in a moved file whose only edit is an import path, make the reformat its own step, so a reviewer can tell the move from the restyle.
-
-**Long restructures.** When the plan has more than about eight steps, or will not finish in one session, write it to a plan file in a location the developer agrees to. The plan names the files that change, the order of work, the risks (what the change could break and which step is riskiest) and the proof (the check that shows each step worked). Write it so that an engineer who never saw the conversation could carry it out. Give each step a done condition and tick it off once verified, so the work can resume after an interruption without relying on memory. Make the independent check from step 15 the plan's last step, so a later session still runs it. When the work departs from the plan, update the plan in the same step. Re-check each step against the current code before doing it, since earlier steps move things. Tell the developer the file exists so they can keep or delete it.
+The steps for moving, splitting and editing files without breaking behavior (uncommitted work, baseline checks, string references, importer order, formatting with Prettier, long restructures and the independent check) are in `modules/structure/changing-code-safely.md`. Read it before the first file changes.
 
 ## Communication
 
 Scale the write-up to the task. A one-file change needs two sentences, not a report.
 
-**Assessment** (before changes, and the whole output in Review mode):
-
-```text
-Stack: <framework and installed version>
-Verdict: <one line: is the overall structure sound, with local problems, or is the structure itself the problem>
-Current pattern: <by type, feature, route, package, or mixed>
-Main problem: <one line>
-Security findings: <listed before all others, each with location and evidence; secret values never shown; "none found in this baseline check" if none>
-Why it matters: <two to four lines on what organizing would change in the developer's daily work, with numbers counted from this code>
-Working well: <what stays>
-Findings: <ordered by impact; each with location, evidence, problem, proposed change, benefit, effort, risk>
-Quick wins: <up to three findings with high benefit, low effort and low risk; the place to start>
-Deliberate: <things that look wrong but are intentional, left as they are>
-Blueprint: <MDXCN figures for the affected area: current tree, proposed tree, files changed; see below>
-Open questions: <only if blocking>
-```
-
-**Blueprint.** Before changing any files, show the developer what will change, set against what exists now. A developer who can see the result can correct it before any file moves.
-
-Draw the blueprint with MDXCN figures (https://www.mdxcn.dev), so every developer sees the same visual language in every project. MDXCN figures have two forms: React components for MDX pages, and plain-text figures in fenced code blocks that display anywhere. Before drawing, read `references/blueprint.md` for which figure draws which part and for the exact syntax of both forms. If the MDXCN agent skill is installed in the environment, follow it for figure choice and exact output.
-
-Choose the form from where the blueprint will be read:
-
-| Where it will be read | Form |
-|---|---|
-| The reply, a terminal, a plan file, a pull-request description, a README, or any project that is not React | Plain-text figures in fenced code blocks |
-| A React project with MDX and the MDXCN components installed, when the developer wants the blueprint kept as a page | An `.mdx` file using the `Graph…` components, in a docs location the developer agrees to |
-
-The reply always carries the plain-text form, since that is what the developer reads first. MDXCN counts as installed when the project has its component folders (`registry/default/graph-*`, or an `@mdxcn` entry in `components.json`) and an `mdx-components` file. Installing it adds files and a dependency to the project, so propose it with the command from its documentation and install only when the developer agrees.
-
-Rules for the blueprint:
-
-- Draw a blueprint only when files would move, split or be created. When the verdict is to leave the structure as it is, write "none needed, no file moves" instead, and do not propose moves that contradict that verdict.
-- Show the affected area only, and collapse everything unchanged into a count.
-- Use at most two figures per section, with a sentence or two of prose between them. A typical blueprint has three sections: structure (the two trees), changes (the diff, and the table when needed), and why it matters (the slope).
-- Keep figure titles short and uppercase and labels lowercase. File and folder names keep their exact case, because paths are case-sensitive.
-- Use MDXCN's own figure output. Hand-drawn box art, SVG and other diagram formats are out, and frames stay unstyled.
-- Paste the component form only into files that can import the components.
-- When more than about five files will move, show the blueprint and wait for the developer's go-ahead before changing anything.
-- Add a blueprint file to the repository only if the developer wants to keep it.
-- After the work, update the blueprint to the actual result and point out anything that differs from the plan.
-- When a figure's syntax could not be verified, fall back to an indented list and a Markdown table for that part, and say so.
-
-**Explain why it is worth doing.** The developer decides whether to spend time on this, so show the benefit in terms of their own daily work, using facts counted from their code. For example: "Changing a checkout rule today means opening five files in four folders. After this change it is two files in one folder." Useful measures are:
-
-- how many files and folders a typical change touches;
-- how many places create the same client or repeat the same value;
-- the size of the largest files;
-- how many steps it takes to follow a screen to its data.
-
-Pair each benefit with its cost, meaning rough effort and risk, so the developer can weigh them. Leave out general statements such as "improves maintainability", which fit any project and tell this developer nothing. When the current structure is already good enough, or the gain is smaller than the cost, say so and recommend leaving it as it is.
-
-Rank findings so the developer's attention goes to the ones that matter. A finding is important when it costs developers time, hides a bug or a security gap, or blocks a change. Naming and style points are minor: list at most five of them and give the rest as a count.
-
-Back every finding with evidence: the path, and the search or command that shows it. "Duplicated" means the lines were compared. "Unused" means a search found no reference. When the developer says a flagged structure is intentional, record it under Deliberate and suggest a note in the project's instructions file, so later reviews do not raise it again.
-
-**Report** (after changes):
-
-```text
-Changed: <files moved, split or created, with one-line roles>
-Before and after: <the same measures used in the assessment, as they stand now, drawn as a slope figure>
-Code edits: <anything beyond moves and import updates, with the reason; "none" if none>
-Suggestions: <code that could be cleaner, left unchanged, with location and reason>
-Decisions: <level chosen and the signal that justified it; trade-offs accepted>
-Verification: <commands run and results, the formatter included; pre-existing failures listed separately>
-Docs consulted: <official pages and the version they cover; "unverified" where none could be reached>
-Found, not fixed: <bugs and removal candidates, each with evidence>
-Keeping it organized: <proposals only; see below>
-Not done: <observations outside scope; files left over the size threshold and why; temporary re-exports still in place>
-```
-
-**Keeping it organized.** A structure decays unless something holds it in place. After a restructure, propose these in the report and do them only when the developer agrees:
-
-- A note in the project's instructions file (`AGENTS.md`, `CLAUDE.md` or the contributing guide) that states the convention now in use: where features live, when code moves to shared, and how files are named. Later work by people and by agents then follows it. Keep the note to a few lines, because that file is read at the start of every session and anything long or stale costs attention for no benefit.
-- An import-boundary rule in the linter the project already uses, so that an import crossing a boundary the wrong way fails the check. If this needs a new linter plugin, say so, since that adds a dependency.
-- One command each for build, test and lint, listed in the instructions file with what a healthy result looks like, when the project lacks them. Every later change, by a person or an agent, can then verify itself.
-- A guardrail for any rule that must hold without exception. This skill is advisory: it makes a mistake unlikely, and nothing forces a session to follow it. A rule that must always hold needs something deterministic behind it, such as a permission rule that denies reading real env files, or a hook that blocks edits to test files during a restructure or to frozen and generated paths.
+The assessment and report templates, the blueprint rules, how to show the benefit, how to rank findings, and the Keeping it organized proposals are in `modules/reporting/assessment-and-report.md`. Read it before writing any of them.
 
 After the opening scope question, ask the user only when an ambiguity changes the structure, when a public API or visible behavior would change, or when an action is destructive or hard to reverse. Decide ordinary implementation details without asking.
+
+## Before you finish
+
+- The output follows the template in `modules/reporting/assessment-and-report.md`, with security findings first.
+- Every check reported as passing was run, with the last lines of its output.
+- Every file the work created or edited was formatted.
+- Nothing was committed, pushed or deleted unless the developer asked.
 
 ---
 

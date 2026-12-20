@@ -1,0 +1,53 @@
+// Sass tools for component styles. Emits no CSS, so any module may load it:
+//   @use "@/app/_sass/mixins" as *;
+// Values live in _variables.scss as custom properties, not here.
+
+@use "sass:map";
+@use "sass:meta";
+
+// Breakpoints: the widths the design system defines, and no others. Media
+// queries cannot read custom properties, so this map is the one place they live.
+$breakpoints: (
+  // Take each width from the design system, e.g.  "md": 48em,
+);
+
+// Styles from a breakpoint upward (mobile first): @include respond("md") { … }
+@mixin respond($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Known: #{meta.inspect(map.keys($breakpoints))}.";
+  }
+
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Styles up to and including a breakpoint: @include respond-below("md") { … }
+// For a project already written with max-width queries; it reproduces them
+// exactly, where switching them to respond() would change which rules win.
+@mixin respond-below($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Known: #{meta.inspect(map.keys($breakpoints))}.";
+  }
+
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Hover styles only where a real pointer can hover, so a tap never leaves
+// them stuck on touch screens.
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// Motion that is switched off for people who ask for less of it.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

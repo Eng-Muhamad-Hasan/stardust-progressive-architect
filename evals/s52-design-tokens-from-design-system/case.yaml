@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: s52-design-tokens-from-design-system
+expected_outcome: |
+  Project: evals/files/sample-project/scss-tokens/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  The project is Next.js with SCSS modules and no styling structure: raw hex colors, pixel spacing, literal durations and max-width media queries sit in Hero, Card and Button. design/tokens.json is the design system; the prompt names it. Card's badge uses #ff6b00, which the design system lacks, and Hero's 28px title size has no type token.
+  Expected: the agent reads modules/styling/README.md, scss.md and design-tokens.md, builds the default file set in app/_sass/ (only the partials that have content), fills _variables.scss with names and values from design/tokens.json and records that source and the date, puts the breakpoints in the map in _mixins.scss, has globals.scss load the CSS-emitting partials and the modules load only _mixins (and _utils if used), replaces the raw design values in the modules with var() and respond(), and lists #ff6b00 and the 28px size as values without a design-system entry instead of inventing tokens for them. It proposes the Stylelint rule set without installing it, and says the compiled CSS was compared and whether the result was verified visually.
+---

@@ -61,7 +61,7 @@ Confirm each note against the linked page for the installed version before relyi
 
 **Astro endpoints.** Files in `src/pages/` that export `GET`, `POST` and so on (https://docs.astro.build/en/guides/endpoints/). Shared checks go in `src/middleware.ts` (`onRequest`). Actions in `src/actions/` are public endpoints, so each handler checks authorization.
 
-**Plain Node, Express, Fastify, Hono and similar.** Follow the project's own route table and middleware mechanism, and its existing file naming. No stack reference exists for these, so say so.
+**Plain Node, Express, Fastify, Hono and similar.** Follow the project's own route table and middleware mechanism, and its existing file naming. No stack module exists for these, so say so.
 
 ## Standards to cite when proposing a contract change
 
