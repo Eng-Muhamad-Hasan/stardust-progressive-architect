@@ -242,6 +242,8 @@ Fragmentation is a finding too. A file that only re-exports another, or several 
 14. For work that touches screens, take a screenshot of each affected screen before and after, where a browser or preview tool is available, and compare them.
 15. For a restructure that needed the developer's go-ahead, finish with an independent check where the environment supports helper agents: a helper with a fresh context compares the result with the blueprint, runs the checks and reports only. It fixes nothing, so its verdict is not shaped by the assumptions that produced the change.
 
+**Formatting.** Format every file the work created or edited with Prettier before that step's checks run, so changed code leaves in one consistent style. Use the project's own Prettier version and config when it has them (`npx prettier --write <files>`). When Prettier is not installed, `npx` would download it, so ask first, and propose adding it as a dev dependency in the report. When the project configures a different formatter (Biome, dprint, or ESLint style rules), use that one instead and say so, because two formatters keep rewriting each other's output. Format only the files the task touched, never the whole project. When formatting rewrites lines the change itself did not touch, as in a moved file whose only edit is an import path, make the reformat its own step, so a reviewer can tell the move from the restyle.
+
 **Long restructures.** When the plan has more than about eight steps, or will not finish in one session, write it to a plan file in a location the developer agrees to. The plan names the files that change, the order of work, the risks (what the change could break and which step is riskiest) and the proof (the check that shows each step worked). Write it so that an engineer who never saw the conversation could carry it out. Give each step a done condition and tick it off once verified, so the work can resume after an interruption without relying on memory. Make the independent check from step 15 the plan's last step, so a later session still runs it. When the work departs from the plan, update the plan in the same step. Re-check each step against the current code before doing it, since earlier steps move things. Tell the developer the file exists so they can keep or delete it.
 
 ## Communication
@@ -311,7 +313,7 @@ Before and after: <the same measures used in the assessment, as they stand now, 
 Code edits: <anything beyond moves and import updates, with the reason; "none" if none>
 Suggestions: <code that could be cleaner, left unchanged, with location and reason>
 Decisions: <level chosen and the signal that justified it; trade-offs accepted>
-Verification: <commands run and results; pre-existing failures listed separately>
+Verification: <commands run and results, the formatter included; pre-existing failures listed separately>
 Docs consulted: <official pages and the version they cover; "unverified" where none could be reached>
 Found, not fixed: <bugs and removal candidates, each with evidence>
 Keeping it organized: <proposals only; see below>
