@@ -1,6 +1,6 @@
 # Styling
 
-Checked: 2026-12-19, against the MDN, CSS Modules, Sass (Dart Sass 2.1) and Tailwind CSS (3 and 4.3) pages linked below; the Stylelint section on 2026-12-20, against Stylelint 18.
+Checked: 2026-12-19, against the MDN, CSS Modules, Sass (Dart Sass 2.1) and Tailwind CSS (3 and 4.3) pages linked below; the Stylelint section on 2026-12-20, against Stylelint 18; the layout grid guidance on 2026-12-20, against MDN's media query pages, the Tailwind CSS 4.3 theme page and Figma's layout grid guide.
 
 Styling is a target the user can choose, handled in Review or Refactor mode.
 
@@ -8,13 +8,13 @@ Styling is a target the user can choose, handled in Review or Refactor mode.
 
 Read this file first, then the file for the project's approach, and the others when their row applies.
 
-| File | Read it when |
-|---|---|
-| `css.md` | The project uses plain CSS or CSS Modules |
-| `scss.md` | The project uses SCSS; holds the default `_sass` file set, whose starter files are in `assets/sass/` of this skill |
-| `tailwind.md` | The project uses Tailwind |
-| `design-tokens.md` | Before creating or filling a token source, or replacing raw values with tokens |
-| `stylelint.md` | Before proposing Keeping it organized for a CSS or SCSS project |
+| File               | Read it when                                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `css.md`           | The project uses plain CSS or CSS Modules                                                                                               |
+| `scss.md`          | The project uses SCSS; holds the default `_sass` file set, whose starter files are in `assets/sass/` of this skill                      |
+| `tailwind.md`      | The project uses Tailwind                                                                                                               |
+| `design-tokens.md` | Before creating or filling a token source, replacing raw values with tokens, or giving page margins, gutters and breakpoints one source |
+| `stylelint.md`     | Before proposing Keeping it organized for a CSS or SCSS project                                                                         |
 
 ## Detect the approach first
 
@@ -26,13 +26,24 @@ Identify what the project uses from its manifest, config files and file extensio
 - Level 2: values used across the project (colors, spacing, typography, breakpoints) live in one token source, and components reference it.
 - Level 3: styles are layered in a fixed order, such as tokens, base, components, utilities, so that precedence is predictable.
 
+## Sizes in rem
+
+Every size is written in rem: font sizes, spacing, widths and heights, radii, breakpoints, and the values in the token source. Sizes in rem follow the text size the user sets in the browser, and sizes in px do not.
+
+- A pixel value becomes rem by dividing it by the root font size: 16, or the size the project sets on `html` (10 for `62.5%`). At that size the page looks exactly the same.
+- Two kinds of value stay in px: hairlines and outlines of `1px` or `2px`, and blur radii. Values that are not lengths stay as they are: `0`, percentages, `fr`, viewport units, and unitless line heights.
+- In Tailwind, theme values are in rem, and an arbitrary px value in markup (`p-[13px]`) is a finding.
+- A px size in a stylesheet is a finding, like a raw color. In the files the task touches, convert it as part of moving it into the token source, and say in the report that those sizes now follow the user's text size. In files outside the task's scope, list the px sizes in the report instead.
+
 ## Signals to act on
 
-- The same raw value (a hex color, a pixel size) appears in three or more places: make it a token or variable.
+- The same raw value (a hex color, a size) appears in three or more places: make it a token or variable.
+- Sizes are written in px: convert them to rem, as Sizes in rem says.
 - The same group of declarations or utility classes repeats across components: extract a component, or a mixin where the approach has them.
 - A global stylesheet covers several unrelated concerns: split it by concern.
 - Rules for a single component sit in a global file: move them next to that component.
 - The same media-query widths are written out in several files: give the breakpoints one source (a mixin in SCSS, tokens or custom media elsewhere), kept to the widths the design really uses.
+- Page margins, gutters or the content width are written out in several files: give the layout grid one source, as `design-tokens.md` says.
 
 ## Keep the rendered result identical
 

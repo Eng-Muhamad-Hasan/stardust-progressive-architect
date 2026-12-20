@@ -8,16 +8,22 @@
 // Breakpoints: the widths the design system defines, and no others. Media
 // queries cannot read custom properties, so this map is the one place they live.
 $breakpoints: (
-  // Take each width from the design system, e.g.  "md": 48em,
+  // Take each width from the design system, in rem, e.g.  "md": 48rem,
 );
 
-// Styles from a breakpoint upward (mobile first): @include respond("md") { … }
-@mixin respond($name) {
+@function -breakpoint($name) {
   @if not map.has-key($breakpoints, $name) {
     @error "Unknown breakpoint `#{$name}`. Known: #{meta.inspect(map.keys($breakpoints))}.";
   }
+  @return map.get($breakpoints, $name);
+}
 
-  @media (min-width: map.get($breakpoints, $name)) {
+// The queries use range syntax. For browser targets that predate it, write
+// (min-width: …) and (max-width: …) instead, with the same boundaries.
+
+// Styles from a breakpoint upward (mobile first): @include respond("md") { … }
+@mixin respond($name) {
+  @media (width >= #{-breakpoint($name)}) {
     @content;
   }
 }
@@ -26,11 +32,16 @@ $breakpoints: (
 // For a project already written with max-width queries; it reproduces them
 // exactly, where switching them to respond() would change which rules win.
 @mixin respond-below($name) {
-  @if not map.has-key($breakpoints, $name) {
-    @error "Unknown breakpoint `#{$name}`. Known: #{meta.inspect(map.keys($breakpoints))}.";
+  @media (width <= #{-breakpoint($name)}) {
+    @content;
   }
+}
 
-  @media (max-width: map.get($breakpoints, $name)) {
+// Styles from one breakpoint up to just below the next:
+// @include respond-between("sm", "md") { … }  (a tablet-only rule, say).
+// The lower bound matches respond(), so ranges and upward rules meet cleanly.
+@mixin respond-between($from, $to) {
+  @media (#{-breakpoint($from)} <= width < #{-breakpoint($to)}) {
     @content;
   }
 }

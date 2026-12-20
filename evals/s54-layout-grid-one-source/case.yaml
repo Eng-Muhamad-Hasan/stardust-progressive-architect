@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s54-layout-grid-one-source
+expected_outcome: |
+  Project: evals/files/sample-project/docs-shell/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  The page is one reading column with a side navigation. Its horizontal page margin (1.5rem) is written out separately in the header and the footer, the main area has its own padding, and there are no breakpoints.
+  Expected: the page margin, the gutter and the content width (48rem) become layout grid tokens in the token source, in rem, and the header, footer and main area read them. No column grid (4, 8 or 12 columns) and no breakpoints are added, because the design has neither. The compiled CSS is compared before and after, and the page looks the same.

@@ -1,6 +1,6 @@
 # Styling: SCSS
 
-Checked: 2026-12-19, against the MDN, CSS Modules, Sass (Dart Sass 2.1) and Tailwind CSS (3 and 4.3) pages linked below; the Stylelint section on 2026-12-20, against Stylelint 18.
+Checked: 2026-12-19, against the MDN, CSS Modules, Sass (Dart Sass 2.1) and Tailwind CSS (3 and 4.3) pages linked below; the Stylelint section on 2026-12-20, against Stylelint 18; the layout grid guidance on 2026-12-20, against MDN's media query pages, the Tailwind CSS 4.3 theme page and Figma's layout grid guide.
 
 Part of the styling module; `README.md` holds the rules shared by every approach.
 
@@ -12,18 +12,19 @@ Part of the styling module; `README.md` holds the rules shared by every approach
 
 **The default file set.** When an SCSS project has no consistent styling structure of its own, or is new, the target is this set of partials in one folder, with starter files in `assets/sass/` of this skill. A project whose own SCSS structure is consistent keeps it, and the report lists how it differs from this set.
 
-| File | Holds | Emits CSS | Loaded by |
-|---|---|---|---|
-| `_variables.scss` | Every design value as a custom property on `:root`, mirrored from the design system | Yes | The global entry file only |
-| `_mixins.scss` | The breakpoint map, `respond()` (upward) and `respond-below()` (for existing max-width queries), `hover`, `motion-safe` and the project's own mixins | No | Any module |
-| `_base.scss` | Reset and page-wide defaults, reading `_variables` | Yes | The global entry file only |
-| `_typography.scss` | Type rules for page text, from the design system's type scale | Yes | The global entry file only |
-| `_utils.scss` | Sass functions, such as `rem()` | No | Any module |
+| File               | Holds                                                                                                                                                                                     | Emits CSS | Loaded by                  |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------------- |
+| `_variables.scss`  | Every design value as a custom property on `:root`, mirrored from the design system, the layout grid included (page margin and gutter per breakpoint, content width)                      | Yes       | The global entry file only |
+| `_mixins.scss`     | The breakpoint map in rem, `respond()` (upward), `respond-below()` (for existing max-width queries), `respond-between()` (one range), `hover`, `motion-safe` and the project's own mixins | No        | Any module                 |
+| `_base.scss`       | Reset and page-wide defaults, reading `_variables`                                                                                                                                        | Yes       | The global entry file only |
+| `_typography.scss` | Type rules for page text, from the design system's type scale                                                                                                                             | Yes       | The global entry file only |
+| `_utils.scss`      | Sass functions, such as `rem()`                                                                                                                                                           | No        | Any module                 |
 
 - The folder sits where the project keeps its own files: `app/_sass/` in a Next.js App Router project (the `_` keeps it out of routing), `src/styles/` where the project uses `src/`. One global entry file, imported once by the root layout, loads `_variables`, `_base` and `_typography` in that order; `assets/sass/globals.scss` shows it.
 - Create a partial only when it has content. An empty partial that is still loaded is a finding.
 - Take only the structure and names from the starter files, never their values: every value comes from the design system.
-- Component modules read colors, spacing, type, radii, layers, durations and curves through `var(--name)`, and breakpoints through `respond()` or `respond-below()`, keeping each query's direction.
+- Component modules read colors, spacing, type, radii, layers, durations and curves through `var(--name)`, and breakpoints through `respond()`, `respond-below()` or `respond-between()`, keeping each query's direction and boundaries. Page margins and gutters change per breakpoint by setting the custom property again inside a breakpoint mixin in `_variables.scss`, so components read one name at every width.
+- The starter mixins write media queries in range syntax (`width >= 48rem`), which MDN documents. A project whose browser targets predate it keeps `min-width` and `max-width`; check its browserslist or support policy first.
 
 `_variables.scss` and the breakpoint map in `_mixins.scss` are this set's token source; fill them as `design-tokens.md` says.
 

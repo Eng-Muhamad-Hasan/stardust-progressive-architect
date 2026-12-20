@@ -9,6 +9,11 @@
 // has. Never keep a value from this starter file.
 //
 // Emits CSS (:root), so only the global entry file loads it.
+//
+// Sizes in rem (the design file's px divided by 16); 1px and 2px hairlines and
+// blur radii stay in px.
+
+@use "mixins" as *;
 
 :root {
   // Color
@@ -19,11 +24,23 @@
   --color-border: ;
   --color-accent: ;
 
-  // Spacing
+  // Spacing: multiples of the design system's base step, e.g. 0.25rem
   --space-1: ;
   --space-2: ;
   --space-3: ;
   --space-4: ;
+
+  // Layout grid, from the design system's layout grids. Margin and gutter
+  // change per breakpoint below; components read one name at every width.
+  --page-margin: ;
+  --gutter: ;
+  --content-width: ; // the longest a line of text may run
+  // --columns: ;    // only where the design lays content out in columns
+
+  @include respond("md") {
+    --page-margin: ;
+    --gutter: ;
+  }
 
   // Type
   --font-body: ;

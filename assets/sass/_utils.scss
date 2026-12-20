@@ -4,6 +4,7 @@
 @use "sass:math";
 
 // px to rem, for values the design system gives in pixels: rem(24) → 1.5rem.
+// $base is the root font size: 16, or the size the project sets on html.
 @function rem($px, $base: 16) {
   @return math.div($px, $base) * 1rem;
 }

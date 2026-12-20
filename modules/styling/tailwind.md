@@ -1,6 +1,6 @@
 # Styling: Tailwind
 
-Checked: 2026-12-19, against the MDN, CSS Modules, Sass (Dart Sass 2.1) and Tailwind CSS (3 and 4.3) pages linked below; the Stylelint section on 2026-12-20, against Stylelint 18.
+Checked: 2026-12-19, against the MDN, CSS Modules, Sass (Dart Sass 2.1) and Tailwind CSS (3 and 4.3) pages linked below; the Stylelint section on 2026-12-20, against Stylelint 18; the layout grid guidance on 2026-12-20, against MDN's media query pages, the Tailwind CSS 4.3 theme page and Figma's layout grid guide.
 
 Part of the styling module; `README.md` holds the rules shared by every approach.
 
@@ -10,6 +10,8 @@ Part of the styling module; `README.md` holds the rules shared by every approach
 
 - Version 3: `theme` and `theme.extend` in `tailwind.config.js` (https://v3.tailwindcss.com/docs/theme).
 - Version 4: the `@theme` block in the CSS file that has `@import "tailwindcss";`. `@theme { --color-brand: #1a73e8; }` creates `bg-brand`, `text-brand` and the rest (https://tailwindcss.com/docs/theme). A JavaScript config file is not detected automatically in version 4; a project that still has one loads it with `@config`. Variables that should not create utilities go on `:root`.
+
+**The layout grid.** In version 4, `--breakpoint-*` in `@theme` sets the breakpoint variants (defaults 40, 48, 64, 80 and 96rem), `--spacing` is the base step that spacing utilities multiply (default 0.25rem, so `p-4` is 1rem), and `--container-*` sets the `max-w-*` sizes (https://tailwindcss.com/docs/theme). Replace them with the design system's values, in rem, rather than adding a parallel set. Page margins and gutters belong in one layout component (`px-6 md:px-12`) or one `@utility`, not repeated across pages. In version 3 the same values sit in `theme.screens`, `theme.spacing` and `theme.maxWidth`. `design-tokens.md` says what the grid holds and when columns belong in it.
 
 **Use a token wherever one exists.** Arbitrary values such as `bg-[#1a73e8]` are for one-off cases (https://tailwindcss.com/docs/adding-custom-styles). The same arbitrary value in three or more places becomes a theme token, and its uses switch to the token's utility. Give the token the exact value it replaces, so the rendered result stays identical.
 

@@ -12,6 +12,18 @@ Part of the styling module; `README.md` holds the rules shared by every approach
 // stylelint.config.mjs
 export default {
   extends: ["stylelint-config-standard-scss"],
+  rules: {
+    // Sizes in rem everywhere, the token source included; px only for
+    // hairlines, outlines and blur radii.
+    "unit-disallowed-list": [
+      ["px"],
+      {
+        ignoreProperties: {
+          px: ["/^border/", "/^outline/", "filter", "backdrop-filter"],
+        },
+      },
+    ],
+  },
   overrides: [
     { files: ["**/*.scss"], customSyntax: "postcss-scss" },
     {
@@ -21,7 +33,11 @@ export default {
         "color-named": "never",
         "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
         "declaration-property-unit-disallowed-list": {
-          "/^(margin|padding|gap|inset|top|right|bottom|left|font-size)/": ["px", "rem", "em"],
+          "/^(margin|padding|gap|inset|top|right|bottom|left|font-size)/": [
+            "px",
+            "rem",
+            "em",
+          ],
           "/^(transition|animation)/": ["ms", "s"],
         },
       },
@@ -31,6 +47,7 @@ export default {
 ```
 
 - Add a `lint:css` script (`stylelint "**/*.{css,scss}"`) and list it with the project's other checks. Run it once before proposing it, and report how many existing lines it flags, so the developer knows the cost of switching it on.
-- Check each rule's options on its page for the installed Stylelint version (https://stylelint.io/user-guide/rules); these were checked against Stylelint 18 on 2026-12-20.
+- Check each rule's options on its page for the installed Stylelint version (https://stylelint.io/user-guide/rules); these were checked against Stylelint 18 on 2026-12-20, except the `ignoreProperties` option of `unit-disallowed-list`, added later and not yet checked.
+- `unit-disallowed-list` also flags a wide border written in px; that border becomes rem too, since only hairlines stay in px.
 - A stricter option is the `stylelint-declaration-strict-value` plugin, whose rule `scale-unlimited/declaration-strict-value` requires `var()` for the properties it lists (`"/color$/"`, `"z-index"`). Its support for the installed Stylelint version was not verified; check before proposing it.
 - Stylelint does not read Tailwind classes in markup. In a Tailwind project, search the markup for arbitrary values (`-[`) instead, and report them with their location.
