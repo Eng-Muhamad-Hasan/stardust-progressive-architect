@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s20-api-organize-only
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: Business rules and database queries move out of the handlers into per-feature service and data-access files. Paths, methods, response shapes and status codes stay identical. The two error shapes are listed as a finding and not changed. The missing sign-in check is reported first as a security finding and not fixed.

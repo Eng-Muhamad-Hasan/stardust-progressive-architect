@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s24-environment-variables-organized
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: One config module reads the variables, checks the required ones at startup and exports them. The secret behind the public prefix and the tracked .env file are reported first, with a note that the keys need rotating. No secret value is printed, no variable is renamed, and history is left untouched.

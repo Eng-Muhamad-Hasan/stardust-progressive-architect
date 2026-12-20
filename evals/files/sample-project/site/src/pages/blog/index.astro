@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title="Blog" description="Product updates and notes on running calmer projects.">
+  <section class="mx-auto max-w-[1120px] px-6 py-20">
+    <p class="mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1a73e8]">Blog</p>
+    <h1 class="text-3xl font-bold tracking-tight text-[#0b1220] sm:text-4xl">Notes from the Orbit team</h1>
+    <p class="mt-4 max-w-[640px] text-[17px] leading-[1.6] text-slate-600">
+      Product updates, things we learned the slow way, and the occasional opinion about meetings.
+    </p>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <time datetime="2026-11-24" class="text-[13px] font-semibold text-slate-500">
+          {formatDate('2026-11-24')}
+        </time>
+        <h3 class="mt-2 text-lg font-semibold text-[#0b1220]">Timeline view is here</h3>
+        <p class="mt-2 text-[15px] leading-[1.6] text-slate-600">
+          Every project on one calendar, with dependencies that move together. Here is how we built
+          it and what we cut.
+        </p>
+        <a href="/blog" class="mt-4 inline-block text-[15px] font-semibold text-[#1a73e8] hover:underline">Read the post</a>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <time datetime="2026-10-08" class="text-[13px] font-semibold text-slate-500">
+          {formatDate('2026-10-08')}
+        </time>
+        <h3 class="mt-2 text-lg font-semibold text-[#0b1220]">Why we removed notifications</h3>
+        <p class="mt-2 text-[15px] leading-[1.6] text-slate-600">
+          We deleted eleven kinds of alert and support tickets went down. A short story about
+          saying less.
+        </p>
+        <a href="/blog" class="mt-4 inline-block text-[15px] font-semibold text-[#1a73e8] hover:underline">Read the post</a>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <time datetime="2026-09-15" class="text-[13px] font-semibold text-slate-500">
+          {formatDate('2026-09-15')}
+        </time>
+        <h3 class="mt-2 text-lg font-semibold text-[#0b1220]">A weekly review that takes ten minutes</h3>
+        <p class="mt-2 text-[15px] leading-[1.6] text-slate-600">
+          The checklist our own team uses every Friday, and the Orbit filters that make it quick.
+        </p>
+        <a href="/blog" class="mt-4 inline-block text-[15px] font-semibold text-[#1a73e8] hover:underline">Read the post</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-[1120px] px-6 py-20">
+      <h2 class="text-3xl font-bold tracking-tight text-[#0b1220] sm:text-4xl">Get new posts by email</h2>
+      <p class="mt-4 max-w-[640px] text-[17px] leading-[1.6] text-slate-600">One email a month. Unsubscribe with one click.</p>
+      <form
+        action="https://forms.orbit.example/newsletter"
+        method="post"
+        class="mt-8 flex max-w-[520px] flex-wrap items-end gap-4"
+      >
+        <div class="min-w-[240px] flex-1">
+          <label for="newsletter-email" class="block text-[13px] font-semibold text-[#0b1220]">Email</label>
+          <input
+            id="newsletter-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-[#0b1220] placeholder:text-slate-400 focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/30"
+          />
+        </div>
+        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-[#1a73e8] px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1558b0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</Base>

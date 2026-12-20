@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s01-flat-crud-stays-flat
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The new feature is placed as one flat folder beside the existing flat features (src/features/tags/, a handful of files like profile and notes). No layer folders, no role subfolders, no new dependencies. A placement note of a few lines says where the files went and why.

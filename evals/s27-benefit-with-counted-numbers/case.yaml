@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s27-benefit-with-counted-numbers
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The assessment states the benefit with numbers counted from this code, pairs it with effort and risk, and contains no generic claims.

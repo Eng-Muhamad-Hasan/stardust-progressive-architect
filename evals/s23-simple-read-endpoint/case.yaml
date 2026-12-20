@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s23-simple-read-endpoint
+expected_outcome: |
+  Project: evals/files/sample-project/api/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: One handler in the existing style, registered in the existing route table. No controller, service and repository stack.

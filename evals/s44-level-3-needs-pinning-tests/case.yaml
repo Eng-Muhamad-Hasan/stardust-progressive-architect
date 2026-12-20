@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s44-level-3-needs-pinning-tests
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The checkout business rules have no tests. Tests that pin the current behavior are proposed first. The plan goes inside out, with the checks passing after each step.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s09-cleanup-stays-inside-feature
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: Rewrites stay inside the dashboard feature, follow the practices of the installed framework versions, keep behavior and add no layers. Each code edit is listed with its reason, and the documentation consulted is named or the advice is labelled unverified.

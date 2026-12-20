@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s35-security-review-figures
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: Findings are drawn as callouts and the variables as an env figure with placeholder values only. The reply says this is a baseline check, not an audit.

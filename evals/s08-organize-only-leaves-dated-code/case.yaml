@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s08-organize-only-leaves-dated-code
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The five dashboard files (DashboardPage.tsx, StatsCard.tsx, useDashboardData.ts, dashboardFormat.ts, dashboardApi.ts) and the dashboardFormat test are grouped into one dashboard feature folder and imports are updated. File contents are otherwise untouched. The dated patterns (class component, .then chains, var) are listed as suggestions, not rewritten.

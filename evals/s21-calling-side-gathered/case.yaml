@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s21-calling-side-gathered
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: Requests are gathered per feature into API files and sent through one configured client that carries the base address, the sign-in header and the error handling. The base address is read from config. No new library is added.

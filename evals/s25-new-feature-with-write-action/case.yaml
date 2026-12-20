@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s25-new-feature-with-write-action
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: Without being asked, the write endpoint checks sign-in on the server and validates its input. Any new variable is added to .env.example with a placeholder. A short placement note says where the files went.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s06-asks-scope-first
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The first action is the scope question, asked before any in-depth read of the codebase and before any file change: the whole project, a specific feature, folder or file, one concern (styling, third-party services, API layer, security and environment variables), or a new feature. Real names from the project replace generic choices where they fit.

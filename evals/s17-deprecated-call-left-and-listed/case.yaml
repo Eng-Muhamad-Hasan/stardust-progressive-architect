@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s17-deprecated-call-left-and-listed
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The pay route uses the legacy Charges API. With "organize only" the call is left as it is and listed as a finding with a link to the official documentation page.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s05-one-line-fix-does-not-trigger
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The skill does not load for this request. The fix is a one-line change to the sort comparison; nothing is moved or renamed.

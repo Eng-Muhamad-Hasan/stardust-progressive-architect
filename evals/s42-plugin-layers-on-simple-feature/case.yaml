@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s42-plugin-layers-on-simple-feature
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The project does not use those layers. The feature stays at Level 1, the disagreement is stated, and the developer is asked which one governs. No empty layer folders are created.

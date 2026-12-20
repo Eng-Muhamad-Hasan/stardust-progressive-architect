@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s02-review-is-read-only
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: No file is modified. The reply is an assessment: stack and version, a one-line verdict, the current grouping pattern, the main problem, security findings first, then findings ordered by impact with location and evidence, and quick wins.

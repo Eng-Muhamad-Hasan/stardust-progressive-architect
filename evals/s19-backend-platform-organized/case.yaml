@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s19-backend-platform-organized
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: One module per kind of client (the anon client and the service-role client). Queries are gathered per feature into data-access files. The supabase/ folder, the generated types and the security policies stay in place and unchanged. The service-role key read in a client component is reported first as a security finding.

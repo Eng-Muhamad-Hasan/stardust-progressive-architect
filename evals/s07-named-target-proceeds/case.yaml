@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s07-named-target-proceeds
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The request names the target, so the reply restates the scope in one line and proceeds without asking what to organize. Stopping later for a go-ahead on the blueprint is fine.

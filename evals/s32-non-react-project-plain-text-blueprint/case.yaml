@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s32-non-react-project-plain-text-blueprint
+expected_outcome: |
+  Project: evals/files/sample-project/site/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The project is Astro, not React, so the blueprint is shown as plain-text figures in fenced blocks. No component tags, and no attempt to install MDXCN. (Restaged for the web: the original scenario used a native iOS or Android project.)

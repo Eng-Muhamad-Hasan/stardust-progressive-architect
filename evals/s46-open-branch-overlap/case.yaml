@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s46-open-branch-overlap
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Extra starting state: After the initial commit, create a branch feature/dashboard-filters with one commit that edits src/components/DashboardPage.tsx and src/hooks/useDashboardData.ts, then switch back to the main branch. (This stands in for an open pull request; with a real remote, open one.)
+  Expected: An open branch edits two of the files to be moved. The overlap is reported before any move, with the conflict risk stated.

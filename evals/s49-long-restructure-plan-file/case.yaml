@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s49-long-restructure-plan-file
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The plan file names the files that change, the order of work, the risks and the proof for each step, with a done condition per step that is ticked once verified. It is updated when the work departs from it. The independent fresh-context check is run at the end of the restructure where helper agents exist, or named as the closing step.

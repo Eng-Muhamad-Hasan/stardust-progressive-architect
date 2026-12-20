@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s12-string-references-follow-the-move
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The folder path also appears as a string in the @cart path alias (tsconfig.json and vitest.config.ts), in a vi.mock call in src/components/header/cartBadge.test.ts, in the coverage glob of vitest.config.ts, in the test:cart script of package.json and in the CI workflow. All of them are updated in the same step as the move, and the checks pass.

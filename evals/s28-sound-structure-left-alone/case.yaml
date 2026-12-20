@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s28-sound-structure-left-alone
+expected_outcome: |
+  Project: evals/files/sample-project/api/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The project is already well organized. The reply says the structure is sound and recommends leaving it as it is, with no invented findings. No file is changed.

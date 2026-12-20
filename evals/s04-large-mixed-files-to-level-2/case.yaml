@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s04-large-mixed-files-to-level-2
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The feature moves to Level 2 (UI, data fetching and business rules in separate files grouped by role inside src/features/orders/), in separate steps with the checks rerun after each. A baseline run of the checks comes first. Test assertions are untouched. No layered architecture is introduced.

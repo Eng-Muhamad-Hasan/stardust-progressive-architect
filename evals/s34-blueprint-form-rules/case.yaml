@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s34-blueprint-form-rules
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: At most two figures per section with prose between them. Official figure output, no hand-drawn art. File names in their exact case.

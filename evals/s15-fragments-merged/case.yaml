@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s15-fragments-merged
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The seven five-line files are one responsibility split apart and always change together. They are merged where they form one responsibility, and the reason is stated.

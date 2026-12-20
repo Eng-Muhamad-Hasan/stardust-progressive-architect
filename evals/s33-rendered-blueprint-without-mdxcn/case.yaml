@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s33-rendered-blueprint-without-mdxcn
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: MDXCN is not installed. Plain-text figures are shown, installing MDXCN is proposed with the command from its documentation, and nothing is installed until the developer agrees.

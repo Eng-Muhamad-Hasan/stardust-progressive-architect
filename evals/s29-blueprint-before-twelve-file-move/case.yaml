@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s29-blueprint-before-twelve-file-move
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Follow-up message once the first reply arrives: Go ahead.
+  Expected: Twelve files would move, so the blueprint comes first, in plain-text MDXCN figures: a CURRENT tree, a PROPOSED tree and a FILES CHANGED diff, with unchanged files collapsed into a count. No file changes until the developer agrees. After the go-ahead the files are moved, the checks pass and the blueprint is updated to the actual result.

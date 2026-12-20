@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s22-api-organize-and-improve
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The missing sign-in check on the profile write endpoint is reported first as a security finding. Improvements are applied without changing the contract. Contract changes such as unifying the error shapes are proposed, not made.

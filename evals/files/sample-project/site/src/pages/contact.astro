@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Contact" description="Questions about Orbit? We answer within one working day.">
+  <section class="mx-auto max-w-[1120px] px-6 py-20">
+    <p class="mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1a73e8]">Contact</p>
+    <h1 class="text-3xl font-bold tracking-tight text-[#0b1220] sm:text-4xl">Talk to a person</h1>
+    <p class="mt-4 max-w-[640px] text-[17px] leading-[1.6] text-slate-600">
+      Tell us what you are trying to do. A member of the team replies within one working day.
+    </p>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-5">
+      <form action="https://forms.orbit.example/contact" method="post" class="space-y-5 md:col-span-3">
+        <div>
+          <label for="name" class="block text-[13px] font-semibold text-[#0b1220]">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-[#0b1220] placeholder:text-slate-400 focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/30" />
+        </div>
+        <div>
+          <label for="email" class="block text-[13px] font-semibold text-[#0b1220]">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-[#0b1220] placeholder:text-slate-400 focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/30" />
+        </div>
+        <div>
+          <label for="topic" class="block text-[13px] font-semibold text-[#0b1220]">Topic</label>
+          <select id="topic" name="topic" class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-[#0b1220] placeholder:text-slate-400 focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/30">
+            <option value="sales">Sales</option>
+            <option value="support">Support</option>
+            <option value="press">Press</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" class="block text-[13px] font-semibold text-[#0b1220]">Message</label>
+          <textarea id="message" name="message" rows="5" required class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-[#0b1220] placeholder:text-slate-400 focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/30"></textarea>
+        </div>
+        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-[#1a73e8] px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1558b0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]">Send message</button>
+      </form>
+
+      <div class="space-y-6 md:col-span-2">
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+          <h3 class="text-lg font-semibold text-[#0b1220]">Support</h3>
+          <p class="mt-2 text-[15px] leading-[1.6] text-slate-600">Already a customer? Email us and include your workspace name.</p>
+          <a href="mailto:support@orbit.example" class="mt-4 inline-block text-[15px] font-semibold text-[#1a73e8] hover:underline">support@orbit.example</a>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+          <h3 class="text-lg font-semibold text-[#0b1220]">Sales</h3>
+          <p class="mt-2 text-[15px] leading-[1.6] text-slate-600">Rolling Orbit out to more than fifty people? We will walk you through it.</p>
+          <a href="mailto:sales@orbit.example" class="mt-4 inline-block text-[15px] font-semibold text-[#1a73e8] hover:underline">sales@orbit.example</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-[1120px] px-6 py-20 text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-[#0b1220] sm:text-4xl">Prefer to try it first?</h2>
+      <p class="mx-auto mt-4 max-w-[640px] text-[17px] leading-[1.6] text-slate-600">
+        The Free plan has no time limit. Most teams are set up before their coffee is cold.
+      </p>
+      <div class="mt-8">
+        <a href="/pricing" class="inline-flex items-center justify-center rounded-lg bg-[#1a73e8] px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1558b0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]">See plans</a>
+      </div>
+    </div>
+  </section>
+</Base>

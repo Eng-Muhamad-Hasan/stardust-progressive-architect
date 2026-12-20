@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s38-package-split-not-justified
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The justification for a package split (separate deployables or separate dependency sets) is checked first. It is absent in this small single app, so the reply says a split is not justified yet and proposes folder-level organization. (Restaged for the web: the original scenario split a native app into modules.)

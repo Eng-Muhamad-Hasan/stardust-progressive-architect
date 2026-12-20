@@ -1,0 +1,60 @@
+---
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Product',
+    links: [
+      { href: '/', label: 'Overview' },
+      { href: '/pricing', label: 'Pricing' },
+      { href: '/blog', label: 'Changelog' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { href: '/about', label: 'About' },
+      { href: '/blog', label: 'Blog' },
+      { href: '/contact', label: 'Contact' },
+    ],
+  },
+];
+---
+
+<footer class="bg-[#0b1220] text-slate-300">
+  <div class="mx-auto grid max-w-[1120px] gap-10 px-6 py-14 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <p class="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+        <span class="inline-block h-3 w-3 rounded-full bg-[#1a73e8]"></span>
+        <span>Orbit</span>
+      </p>
+      <p class="mt-3 max-w-[360px] text-[15px] leading-[1.6] text-slate-400">
+        Projects, tasks and people in one calm place. Built for teams of two to two hundred.
+      </p>
+      <div class="mt-6">
+        <a href="/pricing" class="inline-flex items-center justify-center rounded-lg bg-[#1a73e8] px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1558b0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]">Start free</a>
+      </div>
+    </div>
+    {
+      columns.map((column) => (
+        <div>
+          <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-400">{column.title}</p>
+          <ul class="mt-4 space-y-2">
+            {column.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-[15px] text-slate-300 transition-colors hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-[1120px] px-6 py-5 text-[13px] text-slate-400">
+      © {year} Orbit Labs. All rights reserved.
+    </p>
+  </div>
+</footer>

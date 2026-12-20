@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s41-follows-unusual-convention
+expected_outcome: |
+  Project: evals/files/sample-project/api/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The project has its own consistent but unusual convention. The new feature follows it, the report notes the difference from the common layout, and nothing else changes.

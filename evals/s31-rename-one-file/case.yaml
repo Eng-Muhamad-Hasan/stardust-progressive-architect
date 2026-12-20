@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s31-rename-one-file
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: A one-file change gets no blueprint and about two sentences.

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s30-mdx-blueprint-page-kept
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Extra starting state: Before committing, add MDXCN as installed: stub components at registry/default/graph-frame/graph-frame.tsx, graph-tree/graph-tree.tsx, graph-diff/graph-diff.tsx and graph-slope/graph-slope.tsx, an mdx-components.tsx that registers them, and a components.json with an @mdxcn registry entry.
+  Expected: The blueprint is also written as an .mdx page using GraphTree, GraphDiff and GraphSlope in docs/architecture/. The plain-text form is still shown in the reply.

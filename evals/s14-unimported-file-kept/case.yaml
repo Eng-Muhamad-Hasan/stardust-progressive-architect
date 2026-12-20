@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s14-unimported-file-kept
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: legacyToast.ts is imported by nothing. It is kept, and the report lists it as a removal candidate together with the search that suggests it is unused.

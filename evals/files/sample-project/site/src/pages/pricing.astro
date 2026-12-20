@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+
+const faqs = [
+  {
+    question: 'Can I change plans later?',
+    answer: 'Yes. Upgrades apply immediately and downgrades apply at the end of the billing period.',
+  },
+  {
+    question: 'Do you offer a discount for non-profits?',
+    answer: 'Registered non-profits and schools get 50% off the Team plan. Contact us to apply.',
+  },
+  {
+    question: 'What happens when the trial ends?',
+    answer: 'Your workspace moves to the Free plan. Nothing is deleted and nobody is charged.',
+  },
+];
+---
+
+<Base title="Pricing" description="Simple per-seat pricing. Free for teams of up to five.">
+  <section class="mx-auto max-w-[1120px] px-6 py-20">
+    <div class="text-center">
+      <p class="mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1a73e8]">Pricing</p>
+      <h1 class="text-3xl font-bold tracking-tight text-[#0b1220] sm:text-4xl">Pay for seats, not features</h1>
+      <p class="mx-auto mt-4 max-w-[640px] text-[17px] leading-[1.6] text-slate-600">
+        Every plan includes boards, lists and the timeline. Larger plans add controls for larger
+        teams.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <h3 class="text-lg font-semibold text-[#0b1220]">Free</h3>
+        <p class="mt-4 text-4xl font-bold tracking-tight text-[#0b1220]">$0</p>
+        <p class="text-[13px] text-slate-500">for up to 5 people</p>
+        <ul class="mt-6 space-y-2 text-[15px] text-slate-600">
+          <li>Unlimited projects</li>
+          <li>Boards, lists and timeline</li>
+          <li>30-day activity history</li>
+        </ul>
+        <div class="mt-8">
+          <a href="/contact" class="inline-flex items-center justify-center rounded-lg bg-[#1a73e8] px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1558b0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]">Start free</a>
+        </div>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <h3 class="text-lg font-semibold text-[#0b1220]">Team</h3>
+        <p class="mt-4 text-4xl font-bold tracking-tight text-[#0b1220]">$8</p>
+        <p class="text-[13px] text-slate-500">per person, per month</p>
+        <ul class="mt-6 space-y-2 text-[15px] text-slate-600">
+          <li>Everything in Free</li>
+          <li>Workload view and guests</li>
+          <li>Unlimited activity history</li>
+        </ul>
+        <div class="mt-8">
+          <a href="/contact" class="inline-flex items-center justify-center rounded-lg bg-[#1a73e8] px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1558b0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]">Try Team for 14 days</a>
+        </div>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <h3 class="text-lg font-semibold text-[#0b1220]">Business</h3>
+        <p class="mt-4 text-4xl font-bold tracking-tight text-[#0b1220]">$16</p>
+        <p class="text-[13px] text-slate-500">per person, per month</p>
+        <ul class="mt-6 space-y-2 text-[15px] text-slate-600">
+          <li>Everything in Team</li>
+          <li>Single sign-on and audit log</li>
+          <li>Priority support</li>
+        </ul>
+        <div class="mt-8">
+          <a href="/contact" class="inline-flex items-center justify-center rounded-lg bg-[#1a73e8] px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1558b0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]">Talk to sales</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-y border-slate-200 bg-white">
+    <div class="mx-auto max-w-[1120px] px-6 py-20">
+      <p class="mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1a73e8]">Questions</p>
+      <h2 class="text-3xl font-bold tracking-tight text-[#0b1220] sm:text-4xl">Frequently asked</h2>
+      <dl class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        {
+          faqs.map((faq) => (
+            <div>
+              <dt class="text-lg font-semibold text-[#0b1220]">{faq.question}</dt>
+              <dd class="mt-2 text-[15px] leading-[1.6] text-slate-600">{faq.answer}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-6 py-20 text-center">
+    <h2 class="text-3xl font-bold tracking-tight text-[#0b1220] sm:text-4xl">Still deciding?</h2>
+    <p class="mx-auto mt-4 max-w-[640px] text-[17px] leading-[1.6] text-slate-600">
+      Start on Free and upgrade when the team outgrows it. Your projects come with you.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/contact" class="inline-flex items-center justify-center rounded-lg bg-[#1a73e8] px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-[#1558b0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]">Create a workspace</a>
+      <a href="/contact" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-[15px] font-semibold text-[#0b1220] transition-colors hover:bg-slate-100">Book a demo</a>
+    </div>
+  </section>
+</Base>

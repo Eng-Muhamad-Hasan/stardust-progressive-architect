@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: s10-scss-split-into-partials
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Expected: The 900-line src/styles/global.scss is split into partials by concern, loaded with @use or @forward. Repeated raw colour values become variables in one token file. The project stays on SCSS. The compiled CSS is unchanged, and the reply says whether the result was verified visually.
