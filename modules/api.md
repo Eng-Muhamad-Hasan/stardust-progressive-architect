@@ -19,7 +19,7 @@ Paths, methods, request and response shapes, status codes and error formats are 
 
 - Route files stay where the framework expects them, and endpoints are grouped by resource or feature.
 - A handler does three things: read and validate the input, call the logic, shape the response. Business rules or database queries inside a handler are the signal to move them into that feature's service file and data-access file (Level 2).
-- Add a controller, service and repository stack only when the Level 3 signals in SKILL.md apply. A simple read or write endpoint stays simple.
+- Add a controller, service and repository stack only when the Level 3 signals in `modules/structure/levels.md` apply. A simple read or write endpoint stays simple.
 - Checks that every endpoint needs (sign-in, permissions, validation, error handling, logging) live in one place, using the framework's own middleware mechanism. The same check copied into each handler is a finding.
 - Request and response types or schemas live in one place, shared by server and client when both are in the same repository.
 - One error shape, one naming style for paths and fields, and one validation approach across the API. A mix is a finding; follow the majority.
@@ -27,7 +27,7 @@ Paths, methods, request and response shapes, status codes and error formats are 
 ## Organize the calling side
 
 - Requests made directly from UI components are a finding. Gather them per feature into that feature's API file.
-- One configured client carries the base address, the sign-in headers and the error handling, and every request goes through it.
+- One configured client carries the base address, the sign-in headers and the error handling, and every request goes through it. Compare how each caller handles errors before gathering them, and keep the differences that matter, such as a retry or a sign-in redirect.
 - Base addresses and keys come from config. A hard-coded one is a finding.
 - Use the data-fetching approach the project already has. Adding a new library is a proposal for the report.
 

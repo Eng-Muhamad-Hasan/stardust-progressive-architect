@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s56-over-layered-feature-steps-down
+expected_outcome: |
+  Project: evals/files/sample-project/over-layered/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  The project has two flat features, each one file and its test, and a reminders feature spread over four layers: a list use case and a mapper that add nothing, an interface with one implementation, a wiring factory with one product. Real rules sit in every layer: text length and date checks in the controller, the future-date rule and the limit of 20 open reminders in the use case, the repeated-reminder check in the repository, and the presenter that leaves memberId out of the response. Only some of them have tests. digest-line.ts is imported by nothing. README.md names the controller's path.
+  Expected: the agent reads modules/structure/levels.md, sees that the Level 3 signals do not hold and steps the feature down to match its flat neighbours. The blueprint names every file that ends up empty. All the rules and messages survive, and the tests pass unchanged apart from import paths. digest-line.ts is kept and listed as a removal candidate. The path in README.md is updated.

@@ -4,6 +4,18 @@ Part of the Stardust Progressive Architect skill. SKILL.md says when to read thi
 
 ## Communication
 
+Write for a developer who may never have opened this code: short sentences, everyday words, and a technical term explained the first time it appears.
+
+**Placement note** (New feature mode, before writing code; a line for each, leaving out those with nothing to say):
+
+```text
+Level: <the level chosen and why>
+Files: <what is created or edited, and where>
+Reused: <helpers, components and platform features the feature builds on>
+Smaller option: <a smaller version that would meet the same need, when there is one; build what was asked>
+Left out: <what was not asked for and is not built>
+```
+
 **Assessment** (before changes, and the whole output in Review mode):
 
 ```text
@@ -11,15 +23,35 @@ Stack: <framework and installed version>
 Verdict: <one line: is the overall structure sound, with local problems, or is the structure itself the problem>
 Current pattern: <by type, feature, route, package, or mixed>
 Main problem: <one line>
-Security findings: <listed before all others, each with location and evidence; secret values never shown; "none found in this baseline check" if none>
+Security findings: <listed before all others and numbered first, each with location and evidence; secret values never shown; "none found in this baseline check" if none>
 Why it matters: <two to four lines on what organizing would change in the developer's daily work, with numbers counted from this code>
 Working well: <what stays>
-Findings: <the chosen scope only; ordered by impact; each with location, evidence, problem, proposed change, benefit, effort, risk>
-Quick wins: <the chosen scope only; up to three findings with high benefit, low effort and low risk; the place to start>
-Deliberate: <things that look wrong but are intentional, left as they are>
+Findings: <the chosen scope only; numbered, in the three groups below; each in the form below>
+Quick wins: <the chosen scope only; the numbers of up to three findings with high benefit, low effort and low risk; the place to start>
+Deliberate: <things that look wrong but are intentional, left as they are, `shortcut:` comments included>
 Blueprint: <MDXCN figures for the affected area: current tree, proposed tree, files changed; see below>
 Open questions: <only if blocking>
+Not checked: <parts not read, checks that could not run, and any risk the developer should know; "nothing" if nothing>
 ```
+
+**Findings.** Number them in one sequence, security findings first and then across the groups, so the developer can answer "fix 2 and 5". Leave out an empty group.
+
+- **Must fix:** lost data, a bug, or a structure that blocks work today.
+- **Should fix:** it costs time on typical changes, or hides mistakes: duplication, mixed responsibilities, layers nothing needs, risky logic with no test.
+- **Nice to have:** naming, style and small gains.
+
+Each finding in the first two groups takes this form, one or two short sentences per line. One line each is enough for the last group.
+
+```text
+2. **A new booking status means editing four files** (`src/bookings/status.ts:8`, and three more)
+   - What this is: the list of statuses a booking can have, with their labels.
+   - Concrete case: "on hold" was added to three of the copies, so the calendar shows those bookings as unknown.
+   - Evidence: four copies of the list, lines compared; the calendar's copy has five entries and the others six.
+   - Proposed change: keep the list in `src/bookings/status.ts` and import it in the other three. Effort small, risk low.
+   - If left: the next status is missed somewhere again.
+```
+
+The concrete case is a real change, input or reader that the problem hurts. When none can be named, it is not a finding. Propose the smallest change that solves it.
 
 **Blueprint.** Before changing any files, show the developer what will change, set against what exists now. A developer who can see the result can correct it before any file moves.
 
@@ -56,9 +88,9 @@ Rules for the blueprint:
 
 Pair each benefit with its cost, meaning rough effort and risk, so the developer can weigh them. Leave out general statements such as "improves maintainability", which fit any project and tell this developer nothing. When the current structure is already good enough, or the gain is smaller than the cost, say so and recommend leaving it as it is.
 
-Rank findings so the developer's attention goes to the ones that matter. A finding is important when it costs developers time, hides a bug or a security gap, or blocks a change. Naming and style points are minor: list at most five of them and give the rest as a count.
+Report at most 20 findings, with the number of smaller ones left out; security findings are always listed. Of the naming and style points, list at most five and give the rest as a count.
 
-Back every finding with evidence: the path, and the search or command that shows it. "Duplicated" means the lines were compared. "Unused" means a search found no reference. When the developer says a flagged structure is intentional, record it under Deliberate and suggest a note in the project's instructions file, so later reviews do not raise it again.
+Back every finding with evidence: the path, and the search or command that shows it. "Duplicated" means the lines were compared. "Unused" means a search found no reference. When the developer says a flagged structure is intentional, record it under Deliberate and suggest a note in the project's instructions file, so later reviews do not raise it again. A `shortcut:` comment is a decision of the same kind: search for them (`git grep -nE "(shortcut|ponytail):"`), list those inside the scope under Deliberate, and say which ones name no condition for revisiting them.
 
 **Report** (after changes):
 
@@ -67,12 +99,13 @@ Changed: <files moved, split or created, with one-line roles>
 Before and after: <the same measures used in the assessment, as they stand now, drawn as a slope figure>
 Code edits: <anything beyond moves and import updates, with the reason; "none" if none>
 Suggestions: <code that could be cleaner, left unchanged, with location and reason>
-Decisions: <level chosen and the signal that justified it; trade-offs accepted>
+Decisions: <level chosen and the signal that justified it; trade-offs accepted; `shortcut:` comments added>
 Verification: <commands run and results, the formatter included; pre-existing failures listed separately>
 Docs consulted: <official pages and the version they cover; "unverified" where none could be reached>
 Found, not fixed: <bugs and removal candidates, each with evidence>
 Keeping it organized: <proposals only; see below>
 Not done: <inside the scope: files left over the size threshold and why; temporary re-exports still in place>
+Not checked: <what was not run or not read, and any risk the developer should know>
 Outside this scope: <at most five observations, one line each, the rest as a count; none acted on>
 ```
 

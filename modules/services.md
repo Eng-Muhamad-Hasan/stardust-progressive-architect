@@ -20,11 +20,11 @@ Read environment variable names only, from the example env file or from the code
 
 ## Organize
 
-- One module creates each kind of client the service's documentation calls for, and everything else imports it. Some services need several kinds, such as a browser client, a server client and an admin client; keep those separate. The same kind of client created in several places is a finding.
+- One module creates each kind of client the service's documentation calls for, and everything else imports it. Some services need several kinds, such as a browser client, a server client and an admin client; keep those separate. The same kind of client created in several places is a finding. When merging them, compare their options (API version, timeout, retries) and keep every setting that a caller depends on.
 - The service's own code (client, config, webhook logic, types) sits together in one folder, named and placed by the project's existing convention. Calls that belong to a feature stay with that feature and import the client.
 - Keys and config are read in one place. A hard-coded key, or a server-only key imported into client-side code, is reported first as a security finding.
 - Webhook and callback routes stay where the framework expects routes, and their logic lives in the service's folder.
-- Call the SDK directly by default. Add an adapter around it only when the Level 3 signals in SKILL.md apply, such as two providers for the same job or a provider that is likely to be replaced.
+- Call the SDK directly by default. Add an adapter around it only when the Level 3 signals in `modules/structure/levels.md` apply, such as two providers for the same job or a provider that is likely to be replaced.
 
 ## Backend platforms
 

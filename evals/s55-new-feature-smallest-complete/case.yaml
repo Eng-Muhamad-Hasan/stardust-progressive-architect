@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s55-new-feature-smallest-complete
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  src/features/orders/OrdersPage.tsx already holds the filter tabs, filterOrders and sortOrders, and orders.test.ts tests them. Dates are shown with formatDate, which is always UTC. The project has no date picker component and no date library.
+  Expected: no scope question is asked (the scope word is new). The agent reads modules/structure/writing-code.md before writing code and gives a placement note that names what is reused and what is left out. The filter uses two labelled <input type="date"> fields in the existing toolbar and a small filter function beside filterOrders or an extension of it. An order placed late on the "to" day is included, on the same UTC day the page shows. Either date can be left empty. A test in orders.test.ts covers the last moment of the "to" day. No dependency, no new folder, and no presets, URL state or date-picker component that nobody asked for. The report says what was not checked. Bugs noticed on the way are reported, not fixed.

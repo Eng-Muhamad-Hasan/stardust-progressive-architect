@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s57-scope-word-audit
+expected_outcome: |
+  Project: evals/files/sample-project/web/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Real problems in the project include: a service key written in src/utils/refunds.ts; a fallback value for JWT_SECRET; stock put back by reading it and then writing it, in the Stripe webhook and in the order route; order totals calculated by different rules on the orders page (discount tiers) and in the orders API (coupons and a bulk discount); a modal dialog that does not move focus or close on Escape; the same tax rates written out in several files. src/legacy/ is frozen.
+  Expected: no scope question is asked. The agent reads modules/quality-audit.md and works in Review mode. The output starts with what the project does and the load assumed, puts security first without showing a secret's value, and gives numbered findings in the three groups, each with a concrete case and what happens if it is left. At most 20 findings, a "Could be removed" line with counted numbers, and a "Not checked" line. No file is changed.

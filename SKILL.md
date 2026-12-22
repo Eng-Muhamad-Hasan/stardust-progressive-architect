@@ -1,11 +1,11 @@
 ---
 name: stardust-progressive-architect
-description: Use when organizing or structuring code in a web or backend project - reviewing or auditing a codebase's structure; deciding where a new feature's files go; a file or feature that has grown hard to navigate; splitting a large file; shared folder versus feature folder; where a page's sections and components go; organizing CSS, SCSS or Tailwind styles, messy stylesheets or design tokens; organizing or updating third-party service integrations and SDK usage (payments, auth, analytics, backend platforms); organizing or improving API routes, controllers, handlers, backend services, or how the app calls its APIs; organizing environment variables, config or secrets, or checking a feature's security basics; any mention of architecture, folder structure, project organization, feature-based structure, clean architecture or layering. Not for one-line fixes, bug fixes that move no code, visual tweaks, dependency upgrades, or everyday work on an endpoint, style or integration that raises no structure question.
+description: Use when organizing, structuring or auditing code in a web or backend project - reviewing a codebase's structure; auditing code quality (bugs, load, speed, missing tests, code that should not exist); deciding where a new feature's files go; a file or feature that is hard to navigate or has too many layers; splitting a large file; shared versus feature folder; where a page's sections and components go; organizing CSS, SCSS or Tailwind styles or design tokens; organizing third-party services and SDK usage (payments, auth, analytics, backend platforms); organizing API routes, controllers, handlers, backend services, or how the app calls its APIs; environment variables, config or secrets; checking a feature's security basics; any mention of architecture, folder structure, feature-based structure, clean architecture or layering. Not for one-line fixes, bug fixes that move no code, visual tweaks, dependency upgrades, or everyday work on an endpoint, style or integration that raises no structure question.
 ---
 
 # Stardust Progressive Architect
 
-Structure follows complexity. Start with the simplest layout that fits, and add folders, layers and abstractions only when a concrete signal in the code calls for them. Organize files and folders first, and rewrite code only when it is needed. No structure is perfect, and every project differs, so aim for one that is common for the stack, consistent, and easy to read. Success means the next developer finds, understands and changes code faster. It is not measured by the number of patterns, folders or abstractions.
+Structure follows complexity. Start with the simplest layout that fits, and add folders, layers and abstractions only when a concrete signal in the code calls for them. Take them out again when the signal is gone. Organize files and folders first, and rewrite code only when it is needed. No structure is perfect, and every project differs, so aim for one that is common for the stack, consistent, and easy to read. Success means the next developer finds, understands and changes code faster. It is not measured by the number of patterns, folders or abstractions.
 
 This skill covers web front ends and backends. It ends with an owner line and a review date. If you cannot see them, the file was cut short, so read it again from disk before going on.
 
@@ -15,8 +15,9 @@ The skill is one entry point with modules. Read a module when its row applies, s
 
 | Module | Read it when |
 |---|---|
-| `modules/structure/levels.md` | Before choosing a level, placing a new feature's files, moving code to a shared location, or splitting or merging a file |
+| `modules/structure/levels.md` | Before choosing a level, placing a new feature's files, moving code to a shared location, splitting or merging a file, or removing a layer |
 | `modules/structure/components.md` | Before placing, splitting, moving or creating UI components: pages, sections, parts, shared components, and composite or compound components |
+| `modules/structure/writing-code.md` | Before writing new code: a feature, a rewrite, or a fix the developer asked for |
 | `modules/structure/changing-code-safely.md` | Before the first file is moved, renamed, split, created or edited |
 | `modules/reporting/assessment-and-report.md` | Before writing an assessment, a placement note, a blueprint or a report |
 | `modules/reporting/blueprint.md` | Before drawing any blueprint figure |
@@ -26,6 +27,7 @@ The skill is one entry point with modules. Read a module when its row applies, s
 | `modules/services.md` | Third-party services are the target, or the task touches an SDK integration |
 | `modules/api.md` | The API layer is the target, or the task adds or changes an endpoint or an API call |
 | `modules/security.md` | Security or environment variables are the target |
+| `modules/quality-audit.md` | Code quality is the target: bugs, load, speed, missing tests, code that should not exist |
 
 The table holds for the whole task, not only its start. Before the first edit, check it again against the changes you are about to make, because a row can start to apply partway through. A whole-project review whose main finding turns out to be a stylesheet to split needs `modules/styling/README.md` at that point, though styling was never the stated target.
 
@@ -45,6 +47,7 @@ When two pieces of guidance conflict, the earlier one wins:
 - If the project already follows that architecture consistently, it is the project's convention and it wins.
 - If the project does not, tell the developer that the two disagree and ask which one governs this project. A simple feature does not get the fixed architecture on the tool's say-so.
 - Use the tool's analysis where it gives evidence, such as a cycle check or a dependency scan. Leave unused any scaffolding command that creates empty layer folders.
+- When a tool limits how much code to write, as Ponytail does, both apply: this skill decides where code goes, that tool how much of it there is. Its preference for deleting does not override the rule to delete no files while organizing.
 
 ## Ask for the scope first
 
@@ -56,6 +59,7 @@ Ask one question, through the environment's multiple-choice prompt where it has 
 > - The whole project (structure review)
 > - A specific feature, folder or file (which one?)
 > - One concern across the project: the styling, the third-party services, the API layer, or security and environment variables (which one?)
+> - Code quality: bugs, problems under load, missing tests, code that should not exist
 > - A new feature you want built (what should it do?)
 
 Where it fits, replace the generic choices with real names from the project, such as its actual feature folders.
@@ -64,19 +68,20 @@ Ask a second question only when the answer leaves it open: an assessment only, o
 
 Three conditions change this step:
 
-- The skill was run as a command with a scope word after its name, such as `/stardust-progressive-architect styling`. Treat the word as the answer to the scope question and skip asking it. The words are `review` (the whole project), `styling`, `services`, `api`, `security`, `components` (the pages, sections and shared components), `feature <name>` (a named feature, folder or file) and `new <description>` (a new feature). `review` and `security` stay in Review mode: report first, and change only the findings the developer picks. For the other words, typing the word is the request to act, so work in Refactor mode, or New feature mode for `new`: assess, show the blueprint, wait for the go-ahead where the blueprint rules call for it, then apply the changes. Ask only the questions the concern's module adds. Text after the word narrows the scope ("styling for the checkout pages") or changes the mode ("styling, review only"). For a word not on this list, ask the scope question as usual and use the word to choose the suggested options.
+- The skill was run as a command with a scope word after its name, such as `/stardust-progressive-architect styling`. Treat the word as the answer to the scope question and skip asking it. The words are `review` (the whole project), `styling`, `services`, `api`, `security`, `audit` (code quality), `components` (the pages, sections and shared components), `feature <name>` (a named feature, folder or file) and `new <description>` (a new feature). `review`, `security` and `audit` stay in Review mode: report first, and change only the findings the developer picks. For the other words, typing the word is the request to act, so work in Refactor mode, or New feature mode for `new`: assess, show the blueprint, wait for the go-ahead where the blueprint rules call for it, then apply the changes. Ask only the questions the concern's module adds. Text after the word narrows the scope ("styling for the checkout pages") or changes the mode ("styling, review only"). For a word not on this list, ask the scope question as usual and use the word to choose the suggested options.
 
   | Scope word | Modules it needs besides the core |
   |---|---|
   | `review` | `structure/levels.md` |
   | `styling` | `styling/README.md` and the approach file it names |
   | `api`, `services`, `security` | That concern's module |
+  | `audit` | `quality-audit.md` |
   | `components` | `structure/components.md` and `structure/levels.md` |
   | `feature <name>` | `structure/levels.md` |
-  | `new <description>` | `structure/levels.md` |
+  | `new <description>` | `structure/levels.md` and `structure/writing-code.md` |
 
   Every word also needs `reporting/assessment-and-report.md` before the output is written, `structure/changing-code-safely.md` before the first file changes, and the matching stack module.
-- The request already names the target: a feature, folder or file ("restructure the checkout feature"), or one of the concerns in plain words ("clean up our styles", "organize the API layer", "sort out the components"). Restate the scope in one line and proceed exactly as the matching scope word would, because asking the user to repeat what they just said wastes their time.
+- The request already names the target: a feature, folder or file ("restructure the checkout feature"), or one of the concerns in plain words ("clean up our styles", "organize the API layer", "sort out the components", "find the bugs and dead code"). "Audit" or "review" together with structure, architecture or folders means `review`. Restate the scope in one line and proceed exactly as the matching scope word would, because asking the user to repeat what they just said wastes their time.
 - Nobody is available to answer (an unattended or scheduled run): take the narrowest reasonable reading, state it at the top of the output, and work read-only.
 
 The answer selects the mode below and sets the boundary for everything that follows.
@@ -88,15 +93,15 @@ Pick the mode from the scope answer and stay inside it.
 | Mode | When | Default behavior |
 |---|---|---|
 | Review | Asked to review, audit or organize a project or an area of it | Read-only. Deliver an assessment with prioritized findings. Change files only after the user says which findings to act on. Where the environment has a read-only planning mode, work in it, so that no file can change before the plan is accepted. |
-| New feature | Asked to build something new | Give a placement note of a few lines (level chosen, where the files go, what is reused), then implement. |
+| New feature | Asked to build something new | Give a placement note of a few lines (level chosen, where the files go, what is reused, what is left out), then write the smallest complete version. |
 | Refactor | A named feature is hard to maintain | Assess that feature, then restructure it in small steps. |
 
-Every mode reads `modules/reporting/assessment-and-report.md` before writing its output, and `modules/structure/changing-code-safely.md` before it changes the first file. Review of a project or feature, New feature and Refactor also read `modules/structure/levels.md`.
+Every mode reads `modules/reporting/assessment-and-report.md` before writing its output, and `modules/structure/changing-code-safely.md` before it changes the first file. Review of a project or feature, New feature and Refactor also read `modules/structure/levels.md`, and any mode reads `modules/structure/writing-code.md` before it writes new code.
 
 Every change has one of three depths. Start at the first and go deeper only when the stated condition is met, because each depth is harder to review and riskier for working code.
 
 1. **Organize (the default).** Move, rename and group files and folders, and update import paths to match. File contents stay otherwise untouched.
-2. **Split.** Move existing blocks of code into new files without altering their logic. Do this when a signal in this skill calls for it, such as a file that mixes responsibilities.
+2. **Split or merge.** Move existing blocks of code into new files, or join fragments into one, without altering their logic. Do this when a signal in this skill calls for it, such as a file that mixes responsibilities.
 3. **Rewrite.** Change how the code itself is written. Do this in two cases only: the developer asks for it, or the code has to change for the new structure to work.
 
 When a rewrite is warranted:
@@ -135,10 +140,6 @@ Before proposing anything, name two things in one line each, because a recommend
 
 - **Current pattern:** grouped by file type, by feature, by route, by package, or mixed.
 - **Main problem:** for example, one feature scattered across many folders, unclear ownership of shared code, a catch-all `utils` folder, inconsistent naming, or tangled imports.
-
-## Levels, shared code and file size
-
-Choosing a level, where shared code goes and when a file is too large are in `modules/structure/levels.md`. Read it before deciding any of them.
 
 ## Security and environment variables
 
@@ -179,28 +180,23 @@ When organizing existing code, a gap in any of these is reported as a security f
 - When documentation cannot be reached, label the recommendation as unverified.
 - Dependency upgrades and new dependencies are proposals for the report. Make them only when asked.
 
-## Changing code safely
-
-The steps for moving, splitting and editing files without breaking behavior (uncommitted work, baseline checks, string references, importer order, formatting with Prettier, long restructures and the independent check) are in `modules/structure/changing-code-safely.md`. Read it before the first file changes.
-
 ## Communication
 
 Scale the write-up to the task. A one-file change needs two sentences, not a report.
-
-The assessment and report templates, the blueprint rules, how to show the benefit, how to rank findings, and the Keeping it organized proposals are in `modules/reporting/assessment-and-report.md`. Read it before writing any of them.
 
 After the opening scope question, ask the user only when an ambiguity changes the structure, when a public API or visible behavior would change, or when an action is destructive or hard to reverse. Decide ordinary implementation details without asking.
 
 ## Before you finish
 
-- The output follows the template in `modules/reporting/assessment-and-report.md`, with security findings first.
+- The output follows the template in `modules/reporting/assessment-and-report.md`, with security findings first, findings numbered, and a `Not checked` line.
 - Every check reported as passing was run, with the last lines of its output.
 - Every file the work created or edited was formatted.
-- Nothing was committed, pushed or deleted unless the developer asked.
+- New logic that can be wrong has a test, or the report says why not.
+- Nothing was committed, pushed or deleted unless the developer asked, apart from files a merge or step down emptied.
 
 ---
 
 Rerun the cases in `evals/` after any change to this skill, after a change of model, and after adding a case for something the skill got wrong on a real project.
 
 Owner: Mohamad Hasan
-Last reviewed: 2026-12-20
+Last reviewed: 2026-12-22
