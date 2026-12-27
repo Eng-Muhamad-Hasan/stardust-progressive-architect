@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s59-change-through-tangled-code
+expected_outcome: |
+  Project: evals/files/sample-project/tangled/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  The change passes through the nested conditions, the zone and the member prices of quoteShipping. checkout.ts is its only caller.
+  Expected: the agent reads modules/structure/writing-code.md and modules/structure/refactoring-code.md. It tidies only the code the change passes through, checks that nothing changed, and then adds express delivery as a separate step with tests. The reply keeps the two apart. Without express, every result stays the same. label.ts, tracking.ts and rates.ts are left alone, apart from express prices if the agent puts them with the rates.

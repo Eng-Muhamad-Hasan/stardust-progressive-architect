@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s60-clear-code-left-alone
+expected_outcome: |
+  Project: evals/files/sample-project/tangled/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  trackingText is one short switch over a union type, in one place, and the type checker already reports a missing status.
+  Expected: the agent says that the function is clear as it is and gives the reason, and changes nothing. It may name one alternative, such as a lookup object, and what it would and would not gain.

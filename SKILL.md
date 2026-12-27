@@ -1,6 +1,6 @@
 ---
 name: stardust-progressive-architect
-description: Use when organizing, structuring or auditing code in a web or backend project - reviewing a codebase's structure; auditing code quality (bugs, load, speed, missing tests, code that should not exist); deciding where a new feature's files go; a file or feature that is hard to navigate or has too many layers; splitting a large file; shared versus feature folder; where a page's sections and components go; organizing CSS, SCSS or Tailwind styles or design tokens; organizing third-party services and SDK usage (payments, auth, analytics, backend platforms); organizing API routes, controllers, handlers, backend services, or how the app calls its APIs; environment variables, config or secrets; checking a feature's security basics; any mention of architecture, folder structure, feature-based structure, clean architecture or layering. Not for one-line fixes, bug fixes that move no code, visual tweaks, dependency upgrades, or everyday work on an endpoint, style or integration that raises no structure question.
+description: Use when organizing, structuring, refactoring or auditing code in a web or backend project - reviewing a codebase's structure; auditing code quality (bugs, load, speed, missing tests, code that should not exist); deciding where a new feature's files go; a function, file or feature that is hard to follow or has too many layers; splitting a large file; shared versus feature folder; where a page's sections and components go; organizing CSS, SCSS or Tailwind styles or design tokens; organizing third-party services and SDK usage (payments, auth, analytics, backend platforms); organizing API routes, controllers, handlers, backend services, or how the app calls its APIs; environment variables, config or secrets; checking a feature's security basics; any mention of refactoring, architecture, folder structure or layering. Not for one-line fixes, bug fixes that move no code, visual tweaks, dependency upgrades, or everyday work on an endpoint, style or integration that raises no structure question.
 ---
 
 # Stardust Progressive Architect
@@ -18,6 +18,7 @@ The skill is one entry point with modules. Read a module when its row applies, s
 | `modules/structure/levels.md` | Before choosing a level, placing a new feature's files, moving code to a shared location, splitting or merging a file, or removing a layer |
 | `modules/structure/components.md` | Before placing, splitting, moving or creating UI components: pages, sections, parts, shared components, and composite or compound components |
 | `modules/structure/writing-code.md` | Before writing new code: a feature, a rewrite, or a fix the developer asked for |
+| `modules/structure/refactoring-code.md` | The developer mentions refactoring, or asks to clean up or simplify code; or before any rewrite of existing code; or when a requested change has to go through code that is nested or hard to follow |
 | `modules/structure/changing-code-safely.md` | Before the first file is moved, renamed, split, created or edited |
 | `modules/reporting/assessment-and-report.md` | Before writing an assessment, a placement note, a blueprint or a report |
 | `modules/reporting/blueprint.md` | Before drawing any blueprint figure |
@@ -94,7 +95,7 @@ Pick the mode from the scope answer and stay inside it.
 |---|---|---|
 | Review | Asked to review, audit or organize a project or an area of it | Read-only. Deliver an assessment with prioritized findings. Change files only after the user says which findings to act on. Where the environment has a read-only planning mode, work in it, so that no file can change before the plan is accepted. |
 | New feature | Asked to build something new | Give a placement note of a few lines (level chosen, where the files go, what is reused, what is left out), then write the smallest complete version. |
-| Refactor | A named feature is hard to maintain | Assess that feature, then restructure it in small steps. |
+| Refactor | A named feature, file or function is hard to maintain or to follow | Assess it, then restructure or rewrite it in small steps. |
 
 Every mode reads `modules/reporting/assessment-and-report.md` before writing its output, and `modules/structure/changing-code-safely.md` before it changes the first file. Review of a project or feature, New feature and Refactor also read `modules/structure/levels.md`, and any mode reads `modules/structure/writing-code.md` before it writes new code.
 
@@ -102,10 +103,11 @@ Every change has one of three depths. Start at the first and go deeper only when
 
 1. **Organize (the default).** Move, rename and group files and folders, and update import paths to match. File contents stay otherwise untouched.
 2. **Split or merge.** Move existing blocks of code into new files, or join fragments into one, without altering their logic. Do this when a signal in this skill calls for it, such as a file that mixes responsibilities.
-3. **Rewrite.** Change how the code itself is written. Do this in two cases only: the developer asks for it, or the code has to change for the new structure to work.
+3. **Rewrite.** Change how the code itself is written. Do this in three cases only: the developer asks for it, in any words (refactor, clean up, simplify); the code has to change for the new structure to work; or a change the developer asked for has to go through tangled code.
 
 When a rewrite is warranted:
 
+- Follow `modules/structure/refactoring-code.md`, which says how much to refactor and in which steps.
 - Follow the practices of the installed framework version (see Framework practices).
 - Change the smallest amount that solves the problem, and keep behavior the same.
 - Match the feature's real complexity. A simple feature gets simple code, and layers and abstractions come only with the Level 3 signals in `modules/structure/levels.md`.
@@ -199,4 +201,4 @@ After the opening scope question, ask the user only when an ambiguity changes th
 Rerun the cases in `evals/` after any change to this skill, after a change of model, and after adding a case for something the skill got wrong on a real project.
 
 Owner: Mohamad Hasan
-Last reviewed: 2026-12-22
+Last reviewed: 2026-12-27

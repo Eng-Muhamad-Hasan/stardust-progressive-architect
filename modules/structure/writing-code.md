@@ -10,7 +10,8 @@ Checked: 2026-12-22, against the MDN and Node.js pages linked below.
 
 1. Read the code the change touches, and follow the flow from where data comes in to where it is stored or shown.
 2. List every place the change must reach: callers, tests, fixtures, config, types, exports. That list is the scope, and leaving one out makes the change unfinished. Extra features are not on it.
-3. Check what the change could break for users: data it could destroy or expose, and callers that would stop working.
+3. Look at the lines you would edit. When they are nested three or more levels deep, or the function is hard to follow, read `refactoring-code.md` and tidy that function first, as a step of its own.
+4. Check what the change could break for users: data it could destroy or expose, and callers that would stop working.
 
 ## Take the first option that fully works
 

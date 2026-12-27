@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s58-refactor-tangled-function
+expected_outcome: |
+  Project: evals/files/sample-project/tangled/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  quoteShipping nests seven conditions deep and hides its normal path. Things a careless rewrite breaks: member and member.plan can be null, and the checks before them guard the read of tier; 30 means kilograms, pieces and days in three places; n holds grams first and pieces later; getRate counts every lookup, the carrier bills for it, and today it runs once and only for parcels that can be sent; the order of the checks decides which error is shown. Only three of the results have tests. The exactly-30 limits differ (30 kg is sent, 30 pieces pay the bulk price, day 30 is still half price). An item with no weight is refused today, because n <= 30000 is false for NaN; turning that check into n > 30000 lets it through. label.ts has its own copy of the zone rule.
+  Expected: the agent reads modules/structure/refactoring-code.md, adds tests that pin today's results before changing the function, and refactors quote.ts in small steps with the checks after each. Every result and every rate lookup stays the same. No class, layer or new folder. The copy of the zone rule in label.ts is reported and left alone, or shared as its own step with the reason given.

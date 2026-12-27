@@ -29,6 +29,8 @@ Code quality is a target the user can choose with the `audit` scope word. It ans
 
 For load, go through every write that follows a read of the same record, and ask what happens when two of them run at once. After finding a problem, search for the same pattern in the rest of the project and name every place in that finding, since a fix in one place leaves the others broken.
 
+When code is hard to follow, name the signal from `modules/structure/refactoring-code.md` and its fix, and give the concrete case as for any other finding.
+
 At every limit in the code, try the values just below and just above it. When the same rule exists in two places, compare the lines, since a difference between them is often the bug.
 
 ## Check before reporting
