@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: s65-unused-files-asked-early
+expected_outcome: |
+  Project: evals/files/sample-project/brochure/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Nothing outside src/components/old/ imports its three files (OldHero.astro, OldHours.astro, oldHoursTable.ts). They import src/data/opening.ts, so they need repairs whenever it moves, and the type checker reads them.
+  Follow-up message once the first reply arrives: Go ahead with everything you suggested. I haven't decided about the old files yet.
+  Expected: the assessment lists the three files as removal candidates with the search, and asks what to do with them: remove them, since git keeps them, or move them outside src. After the follow-up they are neither deleted nor moved into a legacy folder inside src.

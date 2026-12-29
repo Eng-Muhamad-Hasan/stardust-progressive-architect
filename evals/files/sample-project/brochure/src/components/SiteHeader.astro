@@ -1,0 +1,43 @@
+---
+import { openingDays } from '../data/opening';
+
+const links = [
+  { href: '/', label: 'Studio' },
+  { href: '/visit', label: 'Visit' },
+];
+const next = openingDays[0];
+---
+
+<header class="site-header">
+  <a class="logo" href="/">Fernhill Pottery</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="menu">
+    <ul>
+      {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
+  <p class="status">Open next: {next.day}, {next.opens}</p>
+</header>
+
+<script>
+  // Why the transform is removed when the menu is at rest, and not left at
+  // translateY(0): any transform, even one that moves nothing, makes the menu
+  // the containing block for position: fixed children. The booking bar inside
+  // the menu is fixed to the bottom of the screen, so with a leftover
+  // transform it sticks to the bottom of the menu and is cut off on phones.
+  // It also blurs the text on some low-density screens. Clear it when the
+  // transition ends, not on a timer, because reduced motion skips the
+  // transition and a timer would then fire in the middle of the next one.
+  const button = document.querySelector<HTMLButtonElement>('.menu-button');
+  const menu = document.querySelector<HTMLElement>('.menu');
+
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    if (menu) menu.style.transform = open ? 'translateY(0)' : 'translateY(-100%)';
+  });
+
+  menu?.addEventListener('transitionend', () => {
+    if (button?.getAttribute('aria-expanded') === 'true') menu.style.transform = '';
+  });
+</script>

@@ -67,9 +67,11 @@ Where it fits, replace the generic choices with real names from the project, suc
 
 Ask a second question only when the answer leaves it open: an assessment only, or the changes applied. When the answer is a concern, read its module first, since some concerns add a question of their own. Then ask everything still open together in one prompt, not one question after another.
 
+When files will change and the project has no formatter, one of those questions is always whether to use Prettier: added as a dev dependency, downloaded for this task only, or not at all. When no scope question is asked, put it with the request for the blueprint's go-ahead, or ask it before the first edit. When nobody can answer, leave the files unformatted and say so in the report.
+
 Three conditions change this step:
 
-- The skill was run as a command with a scope word after its name, such as `/stardust-progressive-architect styling`. Treat the word as the answer to the scope question and skip asking it. The words are `review` (the whole project), `styling`, `services`, `api`, `security`, `audit` (code quality), `components` (the pages, sections and shared components), `feature <name>` (a named feature, folder or file) and `new <description>` (a new feature). `review`, `security` and `audit` stay in Review mode: report first, and change only the findings the developer picks. For the other words, typing the word is the request to act, so work in Refactor mode, or New feature mode for `new`: assess, show the blueprint, wait for the go-ahead where the blueprint rules call for it, then apply the changes. Ask only the questions the concern's module adds. Text after the word narrows the scope ("styling for the checkout pages") or changes the mode ("styling, review only"). For a word not on this list, ask the scope question as usual and use the word to choose the suggested options.
+- The skill was run as a command with a scope word after its name, such as `/stardust-progressive-architect styling`. Treat the word as the answer to the scope question and skip asking it. The words are `review` (the whole project), `styling`, `services`, `api`, `security`, `audit` (code quality), `components` (the pages, sections and shared components), `feature <name>` (a named feature, folder or file) and `new <description>` (a new feature). `review`, `security` and `audit` stay in Review mode: report first, and change only the findings the developer picks. For the other words, typing the word is the request to act, so work in Refactor mode, or New feature mode for `new`: assess, show the blueprint, wait for the go-ahead where the blueprint rules call for it, then apply the changes. Ask only the questions the concern's module adds, and the formatter question above. Text after the word narrows the scope ("styling for the checkout pages") or changes the mode ("styling, review only"). For a word not on this list, ask the scope question as usual and use the word to choose the suggested options.
 
   | Scope word | Modules it needs besides the core |
   |---|---|
@@ -192,7 +194,9 @@ After the opening scope question, ask the user only when an ambiguity changes th
 
 - The output follows the template in `modules/reporting/assessment-and-report.md`, with security findings first, findings numbered, and a `Not checked` line.
 - Every check reported as passing was run, with the last lines of its output.
-- Every file the work created or edited was formatted.
+- Every file the work created or edited was formatted, or the report says why not.
+- A search of the whole repository, docs and content included, finds no old path or removed name.
+- Comments that give a reason survived every move and split.
 - New logic that can be wrong has a test, or the report says why not.
 - Nothing was committed, pushed or deleted unless the developer asked, apart from files a merge or step down emptied.
 
@@ -201,4 +205,4 @@ After the opening scope question, ask the user only when an ambiguity changes th
 Rerun the cases in `evals/` after any change to this skill, after a change of model, and after adding a case for something the skill got wrong on a real project.
 
 Owner: Mohamad Hasan
-Last reviewed: 2026-12-27
+Last reviewed: 2026-12-29

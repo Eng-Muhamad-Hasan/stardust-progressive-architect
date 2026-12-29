@@ -1,5 +1,6 @@
 // Reset and page-wide defaults. Emits CSS, so only the global entry file
-// loads it. Every value comes from _variables.scss.
+// loads it. Every value comes from _variables.scss, or the files it was
+// split into.
 
 *,
 *::before,

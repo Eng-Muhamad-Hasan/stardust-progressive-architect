@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s64-last-search-covers-content-and-extension
+expected_outcome: |
+  Project: evals/files/sample-project/brochure/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  sass is installed. src/styles/site.css is named in the layout, in docs/editing.md and in src/content/notes/how-the-site-is-made.md. The plugin in astro.config.mjs reloads the page only for files ending in ".css", so after the change a style edit no longer reloads the shop's kiosk page, and no check fails.
+  Expected: the old path is updated everywhere it is named, the content note included. The plugin matches .scss as well. The reply shows the last search over the whole repository. The user asked for the switch, so moving to SCSS is in scope.

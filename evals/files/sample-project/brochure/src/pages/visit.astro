@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import OpeningRow from '../components/OpeningRow.astro';
+import { openingDays } from '../data/opening';
+---
+
+<Page title="Visit">
+  <h1>Visit the studio</h1>
+  <ul>
+    {openingDays.map((day) => <OpeningRow day={day} />)}
+  </ul>
+</Page>

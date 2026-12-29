@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import OpeningRow from '../components/OpeningRow.astro';
+import { openingDays } from '../data/opening';
+
+const classes = [
+  { name: 'First bowl', price: 45, length: '2 hours' },
+  { name: 'Wheel basics', price: 60, length: '3 hours' },
+  { name: 'Glazing evening', price: 35, length: '2 hours' },
+];
+---
+
+<Page title="Studio">
+  <section class="hero">
+    <h1>Clay, slowly</h1>
+    <p>A small pottery studio with a wheel for every guest and a kiln that is fired every Sunday.</p>
+    <p class="price-line">Classes from <span class="currency">€</span><span class="amount">35</span><span class="unit">/person</span>, clay included.</p>
+  </section>
+
+  <section class="classes">
+    <h2>Classes</h2>
+    <ul>
+      {classes.map((item) => (
+        <li><strong class="class-name">{item.name}</strong><span class="class-length">{item.length}</span><span class="currency">€</span><span class="amount">{item.price}</span><span class="unit">/person</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="hours">
+    <h2>Opening hours</h2>
+    <ul>
+      {openingDays.map((day) => <OpeningRow day={day} />)}
+    </ul>
+  </section>
+
+  <section class="booking">
+    <h2>Book a wheel</h2>
+    <p>Write to <a class="mail" href="mailto:hello@fernhill.example">hello<span class="at">@</span>fernhill.example</a>, and we answer within a day.</p>
+  </section>
+</Page>

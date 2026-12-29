@@ -10,6 +10,9 @@
 //
 // Emits CSS (:root), so only the global entry file loads it.
 //
+// When this file gets too general, split it: _theme (color, shape, layers,
+// dark mode), _spacing (spacing, layout grid), _fonts (type) and _motion.
+//
 // Sizes in rem (the design file's px divided by 16); 1px and 2px hairlines and
 // blur radii stay in px.
 

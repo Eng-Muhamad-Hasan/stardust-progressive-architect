@@ -1,0 +1,37 @@
+/* Base */
+body {
+  margin: 0;
+  color: #2f2a26;
+  background: #faf6f0;
+  font-family: Georgia, serif;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+}
+
+.menu {
+  transition: transform 200ms ease-out;
+}
+
+/* Prices */
+.currency,
+.amount {
+  color: #a4472c;
+  font-weight: 700;
+}
+
+.unit {
+  color: #7a6f66;
+}
+
+/* Sections */
+.hero,
+.classes,
+.hours,
+.booking {
+  padding: 3rem 1.5rem;
+}

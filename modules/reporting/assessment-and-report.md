@@ -25,12 +25,13 @@ Current pattern: <by type, feature, route, package, or mixed>
 Main problem: <one line>
 Security findings: <listed before all others and numbered first, each with location and evidence; secret values never shown; "none found in this baseline check" if none>
 Why it matters: <two to four lines on what organizing would change in the developer's daily work, with numbers counted from this code>
+Repeated parts: <when the scope has pages or components: markup copied across pages, with the number of copies and where; "none found" after searching every page>
 Working well: <what stays>
 Findings: <the chosen scope only; numbered, in the three groups below; each in the form below>
 Quick wins: <the chosen scope only; the numbers of up to three findings with high benefit, low effort and low risk; the place to start>
 Deliberate: <things that look wrong but are intentional, left as they are, `shortcut:` comments included>
 Blueprint: <MDXCN figures for the affected area: current tree, proposed tree, files changed; see below>
-Open questions: <only if blocking>
+Open questions: <only if blocking, plus, when unused files were found: remove them, or move them outside the source folder?>
 Not checked: <parts not read, checks that could not run, and any risk the developer should know; "nothing" if nothing>
 ```
 
@@ -83,7 +84,7 @@ Rules for the blueprint:
 
 - how many files and folders a typical change touches;
 - how many places create the same client or repeat the same value;
-- the size of the largest files;
+- the size of the largest files, compared like with like: a formatter can double a line count, so format as its own step first and count from there, or say that formatting is part of the difference;
 - how many steps it takes to follow a screen to its data.
 
 Pair each benefit with its cost, meaning rough effort and risk, so the developer can weigh them. Leave out general statements such as "improves maintainability", which fit any project and tell this developer nothing. When the current structure is already good enough, or the gain is smaller than the cost, say so and recommend leaving it as it is.
@@ -97,6 +98,7 @@ Back every finding with evidence: the path, and the search or command that shows
 ```text
 Changed: <files moved, split or created, with one-line roles>
 Before and after: <the same measures used in the assessment, as they stand now, drawn as a slope figure>
+Raw values left: <when styles were in scope: how many raw design values remain in component styles, by kind, with the search that counted them and why they stay>
 Code edits: <anything beyond moves and import updates, with the reason; "none" if none>
 Suggestions: <code that could be cleaner, left unchanged, with location and reason>
 Decisions: <level chosen and the signal that justified it; trade-offs accepted; `shortcut:` comments added>

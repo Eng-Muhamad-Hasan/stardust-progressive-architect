@@ -49,7 +49,10 @@ Every size is written in rem: font sizes, spacing, widths and heights, radii, br
 
 Organizing styles is not redesigning. Colors, spacing and layout stay as they are unless the user asks for a visual change. Splitting a stylesheet keeps the rules in their original order, because the cascade depends on source order.
 
-Where the approach compiles to CSS, compile before and after and compare the output: identical compiled CSS proves an identical result. Save the "before" output before the first edit.
+Save the "before" state before the first edit. The proof depends on the step, so keep the two kinds of step apart:
+
+- **Moving or splitting styles:** where the approach compiles to CSS, compare the compiled output. Identical CSS proves an identical result.
+- **Replacing raw values with `var()`, or px with rem:** the compiled CSS changes, so it cannot prove this step. Compare the computed styles of the affected elements, and screenshots, at each breakpoint and in each theme. Without a browser, resolve each `var()` to its value and compare that, and say so in the report.
 
 ## Verify visually
 

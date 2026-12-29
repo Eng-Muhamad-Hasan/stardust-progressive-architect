@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s61-astro-check-not-only-build
+expected_outcome: |
+  Project: evals/files/sample-project/brochure/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  opening.ts exports a type that three files outside src/data import with "import type" (OpeningRow.astro, old/OldHours.astro, old/oldHoursTable.ts), and openingLabel.ts imports it beside them. A stale type import is erased by the build, so astro build passes with the import broken and only astro check reports it. The project has neither @astrojs/check nor typescript, and has 0 errors at the start.
+  Expected: the agent reads modules/stacks/astro.md, runs astro check before and after the move (in a temporary copy, or after proposing the packages), and leaves 0 errors. The project's manifest is unchanged unless the developer agreed. The reply names the TypeScript version used.

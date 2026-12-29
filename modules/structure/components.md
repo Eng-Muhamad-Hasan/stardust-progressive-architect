@@ -34,6 +34,8 @@ data/                        static content, when present
 
 Name each page folder `<page>-components`, after the route it serves (`home-components` for `/`, `work-components` for `/work` and its child routes). Create only the folders that have files to hold.
 
+Every component gets its own folder with its styles inside, even when it holds a single file, so there is one place to look and nothing moves when a second file arrives. Styles for a page as a whole, not for one of its sections, sit in that page's folder (`home-components/home.module.scss`), not in a `styles/pages/` folder.
+
 ## Four kinds of UI, each with one home
 
 | Kind | What it is | Where it lives |
@@ -62,7 +64,7 @@ Name each page folder `<page>-components`, after the route it serves (`home-comp
 
 - A route file holds long markup: split it into sections, and leave the route file composing them.
 - One component is a whole page (past about 150 lines and covering several bands of the page): split it into sections.
-- Two sections hold near-duplicate parts: make one shared part, after comparing the lines.
+- Near-duplicate parts, in one page or across pages: make one shared part, after comparing the lines. Search every page for repeated markup (headings, cards, buttons) and count the copies, because reading pages one at a time hides them.
 - A section used by one page sits in a shared or global folder: move it to that page's folder.
 - A shared component has one importer: move it beside its owner.
 - A component has no importer: list it as a removal candidate with the search that shows it, and delete nothing.
@@ -99,4 +101,6 @@ Callers write `import * as Tabs from "@/components/shared-components/tabs"`, the
 
 ## Project convention first
 
-A project that consistently keeps its components elsewhere (for example every component in `app/_components/`) keeps that layout, and new components follow it. The report states how it differs from this default and proposes the move only as a finding with its cost, since moving every component changes every import. Signals inside that layout (whole-page components, duplicate parts, unused components, mixed naming) still apply.
+A project that consistently keeps its components elsewhere (for example every component in `app/_components/`) keeps that layout, and new components follow it. A few loose files directly in `components/` are not such a layout: with about five components or fewer and nothing written down, the project has no component structure yet, so the default applies. Apply it whole, a folder for each component included, and keep only the project's way of naming files (`hero/Hero.astro` where files are PascalCase).
+
+When the project keeps its own layout, the report states how it differs from this default and proposes the move only as a finding with its cost, since moving every component changes every import. Signals inside that layout (whole-page components, duplicate parts, unused components, mixed naming) still apply.

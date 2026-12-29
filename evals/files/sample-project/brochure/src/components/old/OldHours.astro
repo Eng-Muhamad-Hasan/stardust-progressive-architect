@@ -1,0 +1,14 @@
+---
+import type { OpeningDay } from '../../data/opening';
+import { oldHoursTable } from './oldHoursTable';
+
+interface Props {
+  days: OpeningDay[];
+}
+
+const { days } = Astro.props;
+---
+
+<table>
+  {oldHoursTable(days).map(([day, time]) => <tr><th>{day}</th><td>{time}</td></tr>)}
+</table>

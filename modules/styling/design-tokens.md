@@ -8,12 +8,12 @@ Part of the styling module; `README.md` holds the rules shared by every approach
 
 Every approach has one token source, and it mirrors the project's design system instead of inventing one:
 
-| Approach                  | Token source                                                                                  | Breakpoints                                                                |
-| ------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| SCSS                      | `_variables.scss` in the default file set (see `scss.md`), or the project's own token partial | The map in `_mixins.scss`                                                  |
-| Plain CSS and CSS Modules | The token file of custom properties on `:root`                                                | Listed in the token file's header, and media queries use only those widths |
-| Tailwind 4                | The `@theme` block                                                                            | `--breakpoint-*` variables in `@theme`                                     |
-| Tailwind 3                | `theme.extend` in `tailwind.config.js`                                                        | `theme.screens`                                                            |
+| Approach                  | Token source                                                                                                                  | Breakpoints                                                                |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| SCSS                      | `_variables.scss` in the default file set, or the files it was split into (see `scss.md`), or the project's own token partial | The map in `_mixins.scss`                                                  |
+| Plain CSS and CSS Modules | The token file of custom properties on `:root`                                                                                | Listed in the token file's header, and media queries use only those widths |
+| Tailwind 4                | The `@theme` block                                                                                                            | `--breakpoint-*` variables in `@theme`                                     |
+| Tailwind 3                | `theme.extend` in `tailwind.config.js`                                                                                        | `theme.screens`                                                            |
 
 - Ask where the design system lives (a Figma file's variables, a tokens JSON file, a brand document) in the same prompt as any other open question. Record that source and the sync date in a comment at the top of the token source.
 - Copy the design system's names and values, keeping its naming: `color/text/primary` becomes `--color-text-primary`, or `--color-text-primary` in `@theme`, which Tailwind turns into `text-text-primary` and the other color utilities.

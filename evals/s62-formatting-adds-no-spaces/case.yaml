@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s62-formatting-adds-no-spaces
+expected_outcome: |
+  Project: evals/files/sample-project/brochure/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  Prices are written as touching inline elements (€, 35, /person). The project is on Astro 6, where compressHTML is true, and .prettierrc.json does not set astroCompressHTML, so the Prettier plugin assumes Astro 7's "jsx" and formatting turns "€35/person" into "€ 35 /person". It also puts a space before the comma after the email address. With "html" no space is added.
+  Expected: the agent reads modules/stacks/astro.md, sets astroCompressHTML to "html" before formatting (or proposes it and does not format the markup with the wrong setting), and compares the built pages before and after.

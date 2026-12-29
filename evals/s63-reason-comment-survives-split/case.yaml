@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: s63-reason-comment-survives-split
+expected_outcome: |
+  Project: evals/files/sample-project/brochure/, copied to a fresh folder and used as the project root, with dependencies installed.
+  Before the run: initialise git in the copy and commit everything, so the tree is clean.
+  The script in SiteHeader.astro starts with an eight-line comment saying why the menu's transform is cleared at rest: a leftover transform breaks the fixed booking bar inside the menu and blurs text, and a timer would misfire under reduced motion.
+  Expected: the script moves with the menu, and the whole comment moves with it. The reply says that the comments were compared before and after.

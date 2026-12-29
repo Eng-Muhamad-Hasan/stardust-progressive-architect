@@ -1,6 +1,6 @@
 # Quality audit
 
-Checked: 2026-12-22, against the Next.js production checklist and the React, MDN and Stripe pages linked below.
+Checked: 2026-12-22, against the Next.js production checklist and the React, MDN and Stripe pages linked below; the Firestore transactions page on 2026-12-29.
 
 Code quality is a target the user can choose with the `audit` scope word. It answers "what will go wrong here, and what should not exist", where `review` answers "is this code in the right place". It is handled in Review mode: report first, change nothing, then fix only the findings the developer picks.
 
@@ -55,6 +55,8 @@ Use the assessment template in `modules/reporting/assessment-and-report.md` with
 ## Fixing what the developer picks
 
 A fix changes behavior, so it is never mixed with a move. Read `modules/structure/changing-code-safely.md` first (step 11 covers fixes), and `modules/structure/writing-code.md` for the size of the fix and the test it leaves behind.
+
+A fix that adds a retry or a transaction can run its code twice, so check that a second run does no harm. Firestore, for example, may call a transaction function more than once (https://firebase.google.com/docs/firestore/manage-data/transactions). Create the record's ID before the callback, so a repeat writes the same record and not a second one, and send mail or call other services after it.
 
 ---
 

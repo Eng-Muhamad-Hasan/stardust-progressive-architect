@@ -1,0 +1,12 @@
+---
+import type { OpeningDay } from '../data/opening';
+import { openingLabel } from '../data/openingLabel';
+
+interface Props {
+  day: OpeningDay;
+}
+
+const { day } = Astro.props;
+---
+
+<li>{openingLabel(day)}</li>
